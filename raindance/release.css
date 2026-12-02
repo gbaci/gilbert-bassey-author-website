@@ -406,7 +406,8 @@ body.rd {
 .s-ed-name { font-family: var(--cinzel); font-weight: 700; font-size: 13px; color: var(--head); }
 .s-ed-price { font-family: var(--cinzel); font-weight: 700; font-size: 15px; color: var(--gold); }
 /* A real button in each edition card, so the three books read as buyable. */
-.s-ed-act { width: 100%; height: 36px; margin-top: 4px; display: flex; align-items: center; justify-content: center; border-radius: 2px; background: var(--gold); font-family: var(--cinzel); font-weight: 700; font-size: 11px; letter-spacing: 0.1em; color: #1a120c; }
+.s-ed-gift { font-family: var(--spectral); font-size: 12px; line-height: 1.35; color: var(--cream); text-align: center; }
+.s-ed-act { width: 100%; height: 36px; margin-top: auto; display: flex; align-items: center; justify-content: center; border-radius: 2px; background: var(--gold); font-family: var(--cinzel); font-weight: 700; font-size: 11px; letter-spacing: 0.1em; color: #1a120c; }
 .s-ed:hover .s-ed-act { background: #f6ce6e; }
 
 .s-bundle {
@@ -635,6 +636,7 @@ body.rd {
     .s-ed-hc { height: 170px; }
     .s-ed-name { font-size: 16px; }
     .s-ed-price { font-size: 18px; }
+    .s-ed-gift { font-size: 14.5px; }
     .s-ed-act { height: 42px; font-size: 12.5px; }
     .s-bundle-art { height: auto; min-height: 420px; padding-top: 0; }
     .s-bundle-art img { height: 380px; }
