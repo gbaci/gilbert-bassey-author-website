@@ -274,6 +274,13 @@ body.rd {
 .s-story-text h2.s-story-hook { font-size: clamp(20px, 6.6vw, 28px); line-height: 1.2; }
 .s-story-hook span { display: block; white-space: nowrap; }
 .s-story-body { display: flex; flex-direction: column; gap: 12px; font-size: 17.5px; line-height: 1.55; color: var(--cream); }
+/* Announcement video: loads only when someone presses play. */
+.s-film { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--hair); border-radius: 2px; background: #15100b; }
+.s-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.s-film-play { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.s-film-play[hidden] { display: none; }
+.s-film-play svg { position: absolute; left: 50%; top: 64%; box-sizing: border-box; width: 56px; height: 56px; padding: 17px 16px 17px 20px; transform: translate(-50%, -50%); border-radius: 50%; background: #f2be48; fill: #1a120c; overflow: visible; }
+.rd .s-film-play:focus-visible { outline-offset: -4px; }
 .s-senate { position: relative; margin-top: 56px; height: 640px; overflow: hidden; }
 .s-senate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 20%; }
 .s-senate::after {
@@ -570,7 +577,8 @@ body.rd {
     .s-story-text h2 { font-size: 44px; line-height: 1.12; }
     .s-story-text h2.s-story-hook { font-size: clamp(28px, 2.6vw, 38px); line-height: 1.16; }
     .s-story-body { gap: 14px; font-size: 19px; line-height: 1.6; }
-    .s-senate { margin-top: 0; height: 700px; border-radius: 3px 0 0 3px; }
+    .s-film-play svg { width: 72px; height: 72px; padding: 22px 21px 22px 25px; }
+    .s-senate { margin-top: 0; height: auto; min-height: 700px; border-radius: 3px 0 0 3px; }
     .s-senate img { object-position: 50% 20%; }
     .s-senate::after { background: linear-gradient(180deg, rgba(15, 11, 8, 0) 45%, rgba(15, 11, 8, 0.94) 88%); }
     .s-senate figcaption { left: 40px; right: 40px; bottom: 40px; max-width: 560px; margin: 0; gap: 14px; }

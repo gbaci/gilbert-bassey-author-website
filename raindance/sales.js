@@ -37,6 +37,22 @@ const CONFIG = {
     }
   });
 
+  // ----- Announcement video: gold play button until it starts, then the normal controls -----
+  const film = document.querySelector(".s-film");
+  if (film) {
+    const video = film.querySelector("video");
+    const play = film.querySelector(".s-film-play");
+    video.controls = false;
+    play.hidden = false;
+    play.addEventListener("click", function () {
+      play.hidden = true;
+      video.controls = true;
+      video.focus();
+      const started = video.play();
+      if (started) started.catch(function () { /* the normal controls are there to try again */ });
+    });
+  }
+
   // ----- Header: solid background once scrolled (phone header is sticky) -----
   const header = document.querySelector(".s-header");
   function solidHeader() { header.classList.toggle("is-solid", window.scrollY > 40); }
