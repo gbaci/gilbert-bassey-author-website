@@ -106,16 +106,18 @@
     document.getElementById("o-lead").innerHTML = 'Nothing was charged, or it couldn\'t be confirmed. Please <a href="/raindance#editions">try again</a>, or email <a href="mailto:gilbert@gilbertbassey.com">gilbert@gilbertbassey.com</a> if money left your account.';
     document.getElementById("o-btn").hidden = true;
   } else {
+    // Preorders start shipping before release day; orders from 1 January ship once payment is confirmed.
+    var ships = RD.after ? "ships now that your payment is confirmed." : "is a preorder, and preorders start shipping before 1 January.";
     var lines = {
       ebook: "Your ebook arrives by email on 1 January, release day.",
-      paperback: "Your paperback ships in the first week of January. Delivery is paid to the rider when it arrives.",
-      hardcover: "Your hardcover ships in the first week of January. Delivery is paid to the rider when it arrives.",
-      bundle: "Your ATOGAM Collector’s Box ships in the first week of January. Delivery is paid to the rider when it arrives.",
-      launch: "Your signed paperback ships in the first week of January. Delivery is paid to the rider when it arrives.",
+      paperback: "Your paperback " + ships + " Delivery is paid to the rider when it arrives.",
+      hardcover: "Your hardcover " + ships + " Delivery is paid to the rider when it arrives.",
+      bundle: "Your ATOGAM Collector’s Box " + ships + " Delivery is paid to the rider when it arrives.",
+      launch: "Your signed paperback " + ships + " Delivery is paid to the rider when it arrives.",
       patron: "Your 25 copies are noted, and a thank-you from Gilbert is on its way. We'll confirm how your name appears in Book Two before anything is printed."
     };
     var extras = q.get("extras") === "1" ? (item === "ebook"
-      ? " Your extras ship in the first week of January. Delivery is paid to the rider when they arrive."
+      ? (RD.after ? " Your extras ship now that your payment is confirmed." : " Your extras start shipping before 1 January.") + " Delivery is paid to the rider when they arrive."
       : " Your extras travel with it.") : "";
     if (lines[item]) document.getElementById("o-lead").textContent = lines[item] + extras + " A confirmation from Paystack is in your email.";
     if (item === "bundle") {

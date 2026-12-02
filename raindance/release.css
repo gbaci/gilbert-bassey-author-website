@@ -569,6 +569,7 @@ body.rd {
 
     .s-story {
         margin-top: 96px;
+        scroll-margin-top: 104px;
         display: grid;
         grid-template-columns: 1fr min(620px, 50vw);
         padding: 0 var(--edge);
