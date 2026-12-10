@@ -1536,6 +1536,8 @@ body.rd {
 .ck-row-text { display: flex; flex-direction: column; gap: 2px; }
 .ck-row-name { font-size: 16px; line-height: 1.25; color: var(--head); }
 .ck-row-note { font-size: 14px; color: var(--gold); }
+.ck-was { color: var(--paper-muted); font-weight: 400; margin-right: 2px; }
+.ck-deal { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px; background: rgba(232,190,90,.16); color: var(--gold); font-size: 12px; letter-spacing: .02em; }
 .ck-sign { font-size: 20px; color: var(--soft); }
 .ck-open { padding: 2px 12px 14px; display: flex; flex-direction: column; gap: 10px; }
 .ck-sizes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }

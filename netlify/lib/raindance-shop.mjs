@@ -27,7 +27,7 @@ export const PRODUCTS = {
   bundle: { name: "The ATOGAM Collector’s Box", price: 50000, physical: true, maxQty: 1, group: ML_BUYERS },
   patron: { name: "Founding Patron (A Tale of Gods and Men)", price: 250000, physical: false, maxQty: 1, group: ML_PATRONS },
   // Hidden: only linked from the launch-team welcome email, and only until 31 December 2026 (Lagos time).
-  launch: { name: "Ali: Raindance (Signed Paperback, Launch Team, add 1 collectible per copy)", price: 6500, physical: true, extras: true, maxQty: 10,
+  launch: { name: "Ali: Raindance (Signed Paperback, Launch Team, add 1 collectible per copy)", price: 6500, physical: true, extras: true, teePrice: 20000, posterPrice: 3000, maxQty: 10,
     group: ML_BUYERS, until: "2027-01-01T00:00:00+01:00" },
 };
 
@@ -84,7 +84,8 @@ export const hasExtras = (x) => x.tees.length > 0 || x.posters.length > 0 || x.c
 
 /** The whole order's price in naira. This is the only place a total is worked out. */
 export function orderTotal(item, qty, x) {
-  return PRODUCTS[item].price * qty + teeCount(x) * TEE_PRICE + x.posters.length * POSTER_PRICE + (x.cards ? CARDS_PRICE : 0);
+  const p = PRODUCTS[item];
+  return p.price * qty + teeCount(x) * (p.teePrice || TEE_PRICE) + x.posters.length * (p.posterPrice || POSTER_PRICE) + (x.cards ? CARDS_PRICE : 0);
 }
 
 export function available(key) {

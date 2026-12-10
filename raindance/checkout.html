@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/raindance/release.css?v=20261123a">
+    <link rel="stylesheet" href="/raindance/release.css?v=20261210a">
     <script src="/raindance/release.js?v=20261031b"></script>
 
     <!-- Meta Pixel Code -->
@@ -129,11 +129,11 @@
                 <div class="ck-extra" id="x-cards">
                     <button type="button" class="ck-row" data-open="cards">
                         <img src="/raindance/assets/web/p-envelope-cards.webp?v=2" alt="">
-                        <span class="ck-row-text"><span class="ck-row-name">Character cards and <em>Sentinel</em> front page</span><span class="ck-row-note" id="cards-note"></span></span>
+                        <span class="ck-row-text"><span class="ck-row-name">All 8 character cards and <em>Sentinel</em> front page</span><span class="ck-row-note" id="cards-note"></span></span>
                         <span class="ck-sign" aria-hidden="true"></span>
                     </button>
                     <div class="ck-open" data-panel="cards" hidden>
-                        <p class="ck-text">Eight character cards, two of them to open only after you finish the book, plus a front page of the <em>Sentinel</em>, the newspaper in the story.</p>
+                        <p class="ck-text">The full set of eight character cards: six regular cards, plus two special spoiler cards to open only after you finish the book. It also comes with a front page of the <em>Sentinel</em>, the newspaper in the story.</p>
                         <button type="button" class="ck-add" id="ck-cards"></button>
                     </div>
                 </div>
@@ -254,7 +254,7 @@
     hardcover: { name: "Hardcover", label: "Hardcover", price: 25000, img: A + "p-hardcover.webp", physical: true, qty: true, extras: true },
     bundle: { name: "The ATOGAM Collector’s Box", label: "The ATOGAM Collector’s Box", price: 50000, img: A + "p-box.webp", physical: true, lead: "Signed hardcover, six character cards, a Sentinel front page, and a bookmark." },
     patron: { name: "Founding Patron", label: "Founding Patron", price: 250000, img: A + "p-patron-stack.webp", direct: true, lead: "You sponsor 25 copies of Ali: Raindance for readers who can't afford one, and you're acknowledged in Book Two." },
-    launch: { name: "Signed launch-team paperback", label: "Signed launch-team paperback", price: 6500, img: A + "p-paperback.webp", physical: true, qty: true, until: "2027-01-01T00:00:00+01:00", extras: true, draw: true, lead: "Signed, with one collectible from the story's world. Launch-team price until 31 December." }
+    launch: { name: "Signed launch-team paperback", label: "Signed launch-team paperback", price: 6500, img: A + "p-paperback.webp", physical: true, qty: true, until: "2027-01-01T00:00:00+01:00", extras: true, draw: true, teePrice: 20000, posterPrice: 3000, lead: "Signed, with one collectible from the story's world. Launch-team price until 31 December." }
   };
   var EDITIONS = ["ebook", "paperback", "hardcover"];
   var SIZES = ["S", "M", "L", "XL", "XXL"];
@@ -280,11 +280,18 @@
   var form = $("c-form");
 
   function current() { return ITEMS[state.key]; }
+  function teeP() { return current().teePrice || TEE; }
+  function posterP() { return current().posterPrice || POSTER; }
+  // "₦25,000 ₦20,000 each · launch-team price" when this item has a lower add-on price.
+  function priceNote(full, now) {
+    if (now === full) return esc(naira(full)) + " each";
+    return '<s class="ck-was">' + esc(naira(full)) + "</s> " + esc(naira(now)) + ' each <span class="ck-deal">launch-team price</span>';
+  }
   function teeCount() { return SIZES.reduce(function (sum, s) { return sum + (state.tees[s] || 0); }, 0); }
   function hasExtras() { return teeCount() > 0 || state.posters.length > 0 || state.cards; }
   function needsDelivery() { return !!current().physical || hasExtras(); }
   function total() {
-    return current().price * state.qty + teeCount() * TEE + state.posters.length * POSTER + (state.cards ? CARDS : 0);
+    return current().price * state.qty + teeCount() * teeP() + state.posters.length * posterP() + (state.cards ? CARDS : 0);
   }
 
   function linesHtml() {
@@ -292,11 +299,11 @@
     rows.push([state.qty > 1 ? c.label + " × " + state.qty : c.label, naira(c.price * state.qty)]);
     SIZES.forEach(function (s) {
       var t = state.tees[s];
-      if (t) rows.push(["Rainmaker tee, size " + s + (t > 1 ? " × " + t : ""), naira(t * TEE)]);
+      if (t) rows.push(["Rainmaker tee, size " + s + (t > 1 ? " × " + t : ""), naira(t * teeP())]);
     });
     var n = state.posters.length;
-    if (n) rows.push([n === 1 ? "1 poster" : n + " posters", naira(n * POSTER)]);
-    if (state.cards) rows.push(["Character cards and front page", naira(CARDS)]);
+    if (n) rows.push([n === 1 ? "1 poster" : n + " posters", naira(n * posterP())]);
+    if (state.cards) rows.push(["All 8 character cards and front page", naira(CARDS)]);
     if (needsDelivery()) rows.push(["Delivery", "Paid to the rider"]);
     return rows.map(function (r) { return "<div><span>" + esc(r[0]) + "</span><span>" + esc(r[1]) + "</span></div>"; }).join("") +
       '<div class="ck-total"><span>Total today</span><span>' + naira(total()) + "</span></div>";
@@ -388,9 +395,9 @@
     if (c.extras) {
       teeButtons();
       var tees = teeCount();
-      $("tee-note").textContent = tees ? tees + " added · " + naira(tees * TEE) : naira(TEE) + " each";
+      $("tee-note").innerHTML = tees ? esc(tees + " added · " + naira(tees * teeP())) : priceNote(TEE, teeP());
       var n = state.posters.length;
-      $("poster-note").textContent = n ? n + " added · " + naira(n * POSTER) : naira(POSTER) + " each";
+      $("poster-note").innerHTML = n ? esc(n + " added · " + naira(n * posterP())) : priceNote(POSTER, posterP());
       $("cards-note").textContent = state.cards ? "Added · " + naira(CARDS) : naira(CARDS);
       $("x-tee").classList.toggle("is-on", tees > 0);
       $("x-poster").classList.toggle("is-on", n > 0);
@@ -441,7 +448,7 @@
     $("ck-view-img").alt = p.name;
     $("ck-view-name").textContent = p.name;
     var on = state.posters.indexOf(p.id) >= 0;
-    $("ck-view-btn").textContent = on ? "REMOVE FROM ORDER" : "ADD FOR " + naira(POSTER);
+    $("ck-view-btn").textContent = on ? "REMOVE FROM ORDER" : "ADD FOR " + naira(posterP());
     $("ck-view-btn").classList.toggle("is-on", on);
     $("ck-view").hidden = false;
     document.documentElement.style.overflow = "hidden";
