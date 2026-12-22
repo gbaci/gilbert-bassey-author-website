@@ -29,10 +29,10 @@ export const PRODUCTS = {
   // Hidden: only linked from the launch-team welcome email, and only until 31 December 2026 (Lagos time).
   launch: { name: "Ali: Raindance (Signed Paperback, Launch Team, add 1 collectible per copy)", price: 6500, physical: true, extras: true, teePrice: 20000, posterPrice: 3000, maxQty: 10,
     group: ML_BUYERS, until: "2027-01-01T00:00:00+01:00" },
-  // Hidden: general-list ₦6,500 price test, only linked from that email (22 Dec 2026). No automatic end:
-  // Gilbert may extend it, so it is switched off by hand (add `until`, or delete this line).
+  // Hidden: general-list ₦6,500 price test, only linked from that email (22 Dec 2026).
+  // Ends as the email says: Thursday 24 December, 11:59 pm Lagos time. To extend, move `until` here AND in checkout.html.
   offer: { name: "Ali: Raindance (Signed Paperback, General List ₦6,500 Offer)", price: 6500, physical: true, extras: true, maxQty: 10,
-    group: ML_BUYERS },
+    group: ML_BUYERS, until: "2026-12-25T00:00:00+01:00" },
 };
 
 export const TEE_SIZES = ["S", "M", "L", "XL", "XXL"];
