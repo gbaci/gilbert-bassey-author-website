@@ -15,10 +15,42 @@ const ROUTES = {
   "raindance-arc": "DELIVERIES_HOOK_URL",         // review copies → "Raindance Deliveries" / ARC reviewers
   "raindance-beta-address": "DELIVERIES_HOOK_URL", // beta copies → "Raindance Deliveries" / Beta readers
   "raindance-patron": "DELIVERIES_HOOK_URL",       // founding patrons → "Raindance Deliveries" / Founding patrons
+  "raindance-signed-copy": "DELIVERIES_HOOK_URL",  // Meta ad: 50 free signed copies → "Raindance Deliveries" / Ad signed copies
 };
+
+// Forms whose sign-ups also join a MailerLite group (so launch and sales emails can reach them).
+// Uses the same MAILERLITE_API_KEY environment variable as the checkout. Group IDs are not secret.
+const ML_API = "https://connect.mailerlite.com/api";
+const ML_GROUPS = {
+  "raindance-signed-copy": "207636803953362328",          // MailerLite group "rd signed-copy ad"
+};
+
+async function addToMailerLite(payload) {
+  const group = ML_GROUPS[payload.form_name];
+  const key = process.env.MAILERLITE_API_KEY;
+  const d = payload.data || {};
+  const email = String(d.email || "").trim().toLowerCase();
+  if (!group || !email) return;
+  if (!key) { console.error(`MAILERLITE_API_KEY is not set; ${payload.form_name} entry ${payload.id} not added`); return; }
+  try {
+    const res = await fetch(`${ML_API}/subscribers`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        email,
+        fields: { name: String(d.name || "").trim(), country: String(d.country || "").trim() },
+        groups: [group],
+      }),
+    });
+    if (!res.ok) console.error(`${payload.form_name} entry ${payload.id}: MailerLite replied ${res.status} ${(await res.text()).slice(0, 200)}`);
+  } catch (err) {
+    console.error(`${payload.form_name} entry ${payload.id}: MailerLite ${err}`);
+  }
+}
 
 export const handler = async (event) => {
   const payload = JSON.parse(event.body || "{}").payload || {};
+  await addToMailerLite(payload);
   const envName = ROUTES[payload.form_name];
   if (!envName) return { statusCode: 200, body: "no route" };
 
