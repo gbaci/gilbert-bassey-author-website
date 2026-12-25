@@ -110,14 +110,15 @@
     var ships = RD.after ? "ships now that your payment is confirmed." : "is a preorder, and preorders start shipping before 1 January.";
     var lines = {
       ebook: "Your ebook arrives by email on 1 January, release day.",
-      paperback: "Your paperback " + ships + " Delivery is paid to the rider when it arrives.",
-      hardcover: "Your hardcover " + ships + " Delivery is paid to the rider when it arrives.",
-      bundle: "Your ATOGAM Collector’s Box " + ships + " Delivery is paid to the rider when it arrives.",
-      launch: "Your signed paperback " + ships + " Delivery is paid to the rider when it arrives. Each copy is one entry in the launch-team draw, and we email the winners after the book is released.",
+      paperback: "Your paperback " + ships + " Your delivery is paid.",
+      hardcover: "Your hardcover " + ships + " Your delivery is paid.",
+      bundle: "Your ATOGAM Collector’s Box " + ships + " Your delivery is paid.",
+      signed: "Your signed paperback " + ships + " Your delivery is paid.",
+      launch: "Your signed paperback " + ships + " Your delivery is paid. Each copy is one entry in the launch-team draw, and we email the winners after the book is released.",
       patron: "Your 25 copies are noted, and a thank-you from Gilbert is on its way. We'll confirm how your name appears in Book Two before anything is printed."
     };
     var extras = q.get("extras") === "1" ? (item === "ebook"
-      ? (RD.after ? " Your extras ship now that your payment is confirmed." : " Your extras start shipping before 1 January.") + " Delivery is paid to the rider when they arrive."
+      ? (RD.after ? " Your extras ship now that your payment is confirmed." : " Your extras start shipping before 1 January.") + " Their delivery is paid."
       : " Your extras travel with it.") : "";
     if (lines[item]) document.getElementById("o-lead").textContent = lines[item] + extras + " A confirmation from Paystack is in your email.";
     if (item === "bundle") {

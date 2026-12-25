@@ -33,6 +33,10 @@ export const PRODUCTS = {
   // Ends as the email says: Thursday 24 December, 11:59 pm Lagos time. To extend, move `until` here AND in checkout.html.
   offer: { name: "Ali: Raindance (Signed Paperback, General List ₦6,500 Offer)", price: 6500, physical: true, extras: true, maxQty: 10,
     group: ML_BUYERS, until: "2026-12-25T00:00:00+01:00" },
+  // Hidden: the signed-paperback Meta ads (25 Dec 2026), via /raindance/order. No extras, one-screen checkout.
+  // Signed copies end 31 December, 11:59 pm Lagos time. To extend, move `until` here AND in checkout.html.
+  signed: { name: "Ali: Raindance (Signed Paperback, Sales Ad)", price: 10000, physical: true, maxQty: 10,
+    group: ML_BUYERS, until: "2027-01-01T00:00:00+01:00" },
 };
 
 export const TEE_SIZES = ["S", "M", "L", "XL", "XXL"];
@@ -86,10 +90,21 @@ export function cleanExtras(item, f) {
 
 export const hasExtras = (x) => x.tees.length > 0 || x.posters.length > 0 || x.cards;
 
-/** The whole order's price in naira. This is the only place a total is worked out. */
-export function orderTotal(item, qty, x) {
+// Delivery, paid with the order (decided 25 Dec 2026): one fee per order, whatever is in it.
+// Lagos costs us about ₦3,000 and the rest of Nigeria about ₦6,500-7,000, so Lagos orders help cover the others.
+// Keep these in step with checkout.html.
+export const DELIVERY_LAGOS = 3500;
+export const DELIVERY_OTHER = 5500;
+export const STATES = ["Abia", "Adamawa", "Akwa Ibom", "Anambra", "Bauchi", "Bayelsa", "Benue", "Borno", "Cross River", "Delta",
+  "Ebonyi", "Edo", "Ekiti", "Enugu", "FCT (Abuja)", "Gombe", "Imo", "Jigawa", "Kaduna", "Kano", "Katsina", "Kebbi", "Kogi", "Kwara",
+  "Lagos", "Nasarawa", "Niger", "Ogun", "Ondo", "Osun", "Oyo", "Plateau", "Rivers", "Sokoto", "Taraba", "Yobe", "Zamfara"];
+export const deliveryFee = (state) => (state === "Lagos" ? DELIVERY_LAGOS : DELIVERY_OTHER);
+
+/** The whole order's price in naira, delivery included. This is the only place a total is worked out.
+ *  `delivery` is the delivery fee in naira (0 when nothing ships, and for orders started before delivery was charged). */
+export function orderTotal(item, qty, x, delivery = 0) {
   const p = PRODUCTS[item];
-  return p.price * qty + teeCount(x) * (p.teePrice || TEE_PRICE) + x.posters.length * (p.posterPrice || POSTER_PRICE) + (x.cards ? CARDS_PRICE : 0);
+  return delivery + p.price * qty + teeCount(x) * (p.teePrice || TEE_PRICE) + x.posters.length * (p.posterPrice || POSTER_PRICE) + (x.cards ? CARDS_PRICE : 0);
 }
 
 export function available(key) {
@@ -144,7 +159,9 @@ export async function recordOrder(tx) {
   const qty = Math.max(1, Math.min(Number(m.qty) || 1, product ? product.maxQty : 1));
   if (!tx || tx.status !== "success" || tx.currency !== "NGN" || !product) return null;
   const extras = cleanExtras(m.item, m);
-  const total = orderTotal(m.item, qty, extras);
+  // Orders started before 25 Dec 2026 carry no `delivery` in their metadata and paid none.
+  const delivery = m.delivery ? deliveryFee(m.state) : 0;
+  const total = orderTotal(m.item, qty, extras, delivery);
   if (tx.amount !== total * 100) {
     console.error("Paystack amount mismatch", { reference: tx.reference, item: m.item, qty, got: tx.amount });
     return null;
@@ -152,7 +169,7 @@ export async function recordOrder(tx) {
 
   const email = String(tx.customer?.email || m.email || "").trim().toLowerCase();
   const data = {
-    item: m.item, product: (tx.domain === "test" ? "TEST: " : "") + orderLabel(product, extras), qty, amount: total, name: m.name || "", email,
+    item: m.item, product: (tx.domain === "test" ? "TEST: " : "") + orderLabel(product, extras) + (delivery ? ` · delivery ₦${delivery.toLocaleString("en-NG")} paid` : "") + (m.src ? ` · src ${m.src}` : ""), qty, amount: total, name: m.name || "", email,
     phone: m.phone || "", address: m.address || "", city: m.city || "", state: m.state || "",
     tee_size: teeSummary(extras) || m.tee_size || "",
   };

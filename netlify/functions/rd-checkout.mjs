@@ -2,7 +2,7 @@
 // details here as JSON; we work out the price ourselves, start a Paystack transaction with the
 // order in its metadata, and answer with the URL of Paystack's payment page.
 
-import { PRODUCTS, TEE_SIZES, available, cleanExtras, hasExtras, orderTotal, initializeTransaction } from "../lib/raindance-shop.mjs";
+import { PRODUCTS, TEE_SIZES, STATES, available, cleanExtras, deliveryFee, hasExtras, orderTotal, initializeTransaction } from "../lib/raindance-shop.mjs";
 
 const reply = (status, body) => ({ statusCode: status, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 const clean = (v, max = 300) => String(v || "").trim().slice(0, max);
@@ -47,6 +47,8 @@ export const handler = async (event) => {
     tees: extras.tees.map(([size, n]) => `${size}:${n}`).join(","),
     posters: extras.posters.join(","),
     cards: extras.cards ? "1" : "",
+    delivery: "",  // filled in below once the state is checked
+    src: clean(f.src, 40).replace(/[^\w.-]/g, ""),  // which ad brought the order, e.g. ig, fb, wa
   };
   if (item === "patron") {
     const self = f.distribution === "Patron distributes";
@@ -61,15 +63,17 @@ export const handler = async (event) => {
   if (meta.name.length < 2) missing.push("your name");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) missing.push("a valid email");
   if (needsPhone && meta.phone.length < 7) missing.push("your phone number");
-  if (needsDelivery && (meta.address.length < 5 || !meta.city || !meta.state)) missing.push("your delivery address");
+  if (needsDelivery && (meta.address.length < 5 || !meta.city)) missing.push("your delivery address");
+  if (needsDelivery && !STATES.includes(meta.state)) missing.push("your state");
   if (meta.distribution === "Patron distributes" && meta.patron_address.length < 5) missing.push("the address for your copies");
   if (product.teeSize && !TEE_SIZES.includes(meta.tee_size)) missing.push("a T-shirt size");
   if (missing.length) return reply(400, { error: "Please add " + missing.join(", ") + "." });
 
+  if (needsDelivery) meta.delivery = String(deliveryFee(meta.state));
   const site = returnSite(event);
   const url = await initializeTransaction({
     email,
-    amountNaira: orderTotal(item, meta.qty, extras),
+    amountNaira: orderTotal(item, meta.qty, extras, needsDelivery ? deliveryFee(meta.state) : 0),
     callbackUrl: `${site}/.netlify/functions/rd-paystack-return`,
     metadata: meta,
   });

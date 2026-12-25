@@ -157,10 +157,12 @@
     <!-- Step 2: details and pay -->
     <section id="ck-details" hidden>
         <div class="ck" style="padding:0;max-width:none">
+            <div id="ck-details-head">
             <h1>Your details</h1>
             <div class="ck-box">
                 <div class="ck-lines" id="ck-lines-2"></div>
                 <button type="button" class="ck-change" id="ck-change">Change your order</button>
+            </div>
             </div>
             <div class="a-card">
                 <form class="f-form" id="c-form" novalidate>
@@ -190,10 +192,10 @@
                             </div>
                             <div class="f-field">
                                 <label class="a-label" for="c-state">State</label>
-                                <input id="c-state" name="state" type="text" autocomplete="address-level1" required>
+                                <select id="c-state" name="state" autocomplete="address-level1" required><option value="">Choose</option></select>
                             </div>
                         </div>
-                        <p class="f-hint">Delivery within Nigeria is paid separately, to the rider, when your order arrives.</p>
+                        <p class="f-hint">Delivery is ₦3,500 in Lagos and ₦5,500 anywhere else in Nigeria, paid with your order.</p>
                     </div>
                     <div data-show="patron" class="f-form" hidden>
                         <p class="a-label" style="padding-top:6px">Who should give out your copies?</p>
@@ -264,9 +266,16 @@
     patron: { name: "Founding Patron", label: "Founding Patron", price: 250000, img: A + "p-patron-stack.webp", direct: true, lead: "You sponsor 25 copies of Ali: Raindance for readers who can't afford one, and you're acknowledged in Book Two." },
     launch: { name: "Signed launch-team paperback", label: "Signed launch-team paperback", price: 6500, img: A + "p-paperback.webp", physical: true, qty: true, until: "2027-01-01T00:00:00+01:00", extras: true, draw: true, teePrice: 20000, posterPrice: 3000, lead: "Signed, with one collectible from the story's world. Launch-team price until 31 December." },
     // General-list ₦6,500 price test (22 Dec 2026). Hidden: only linked from that email. No draw, no automatic end.
-    offer: { name: "Signed paperback", label: "Signed paperback", price: 6500, was: 10000, img: A + "p-paperback.webp", physical: true, qty: true, extras: true, lead: "Signed, with a gift from the story's world. ₦6,500 instead of ₦10,000.", until: "2026-12-25T00:00:00+01:00", ended: ["This offer has ended", "The ₦6,500 price ended on Thursday 24 December at 11:59 pm. You can still get a signed copy on the <a href=\"/raindance#editions\">book page</a>."] }
+    offer: { name: "Signed paperback", label: "Signed paperback", price: 6500, was: 10000, img: A + "p-paperback.webp", physical: true, qty: true, extras: true, lead: "Signed, with a gift from the story's world. ₦6,500 instead of ₦10,000.", until: "2026-12-25T00:00:00+01:00", ended: ["This offer has ended", "The ₦6,500 price ended on Thursday 24 December at 11:59 pm. You can still get a signed copy on the <a href=\"/raindance#editions\">book page</a>."] },
+    // The signed-paperback Meta ads (25 Dec 2026), linked from /raindance/order. No extras, everything on one screen.
+    signed: { name: "Signed paperback", label: "Signed paperback", price: 10000, img: A + "p-paperback.webp", physical: true, qty: true, oneStep: true, lead: "Signed by me, with a free gift from the story's world.", until: "2027-01-01T00:00:00+01:00", ended: ["Signed copies have ended", "Copies ordered after 31 December aren't signed. You can still get the book on the <a href=\"/raindance#editions\">book page</a>."] }
   };
   var EDITIONS = ["ebook", "paperback", "hardcover"];
+  // Delivery, one fee per order. Keep in step with netlify/lib/raindance-shop.mjs, which is what Paystack charges.
+  var DELIVERY_LAGOS = 3500, DELIVERY_OTHER = 5500;
+  var STATES = ["Abia", "Adamawa", "Akwa Ibom", "Anambra", "Bauchi", "Bayelsa", "Benue", "Borno", "Cross River", "Delta",
+    "Ebonyi", "Edo", "Ekiti", "Enugu", "FCT (Abuja)", "Gombe", "Imo", "Jigawa", "Kaduna", "Kano", "Katsina", "Kebbi", "Kogi", "Kwara",
+    "Lagos", "Nasarawa", "Niger", "Ogun", "Ondo", "Osun", "Oyo", "Plateau", "Rivers", "Sokoto", "Taraba", "Yobe", "Zamfara"];
   var SIZES = ["S", "M", "L", "XL", "XXL"];
   var TEE = 25000, MAX_TEES = 10, POSTER = 5000, CARDS = 5000;
   var POSTERS = [
@@ -302,8 +311,10 @@
   function teeCount() { return SIZES.reduce(function (sum, s) { return sum + (state.tees[s] || 0); }, 0); }
   function hasExtras() { return teeCount() > 0 || state.posters.length > 0 || state.cards; }
   function needsDelivery() { return !!current().physical || hasExtras(); }
+  function stateNow() { return $("c-state").value; }
+  function delivery() { return needsDelivery() && stateNow() ? (stateNow() === "Lagos" ? DELIVERY_LAGOS : DELIVERY_OTHER) : 0; }
   function total() {
-    return current().price * state.qty + teeCount() * teeP() + state.posters.length * posterP() + (state.cards ? CARDS : 0);
+    return delivery() + current().price * state.qty + teeCount() * teeP() + state.posters.length * posterP() + (state.cards ? CARDS : 0);
   }
 
   function linesHtml() {
@@ -316,9 +327,9 @@
     var n = state.posters.length;
     if (n) rows.push([n === 1 ? "1 poster" : n + " posters", naira(n * posterP())]);
     if (state.cards) rows.push(["All 8 character cards and front page", naira(CARDS)]);
-    if (needsDelivery()) rows.push(["Delivery", "Paid to the rider"]);
+    if (needsDelivery()) rows.push(["Delivery", stateNow() ? naira(delivery()) + (stateNow() === "Lagos" ? " (Lagos)" : " (outside Lagos)") : "₦3,500 Lagos · ₦5,500 elsewhere"]);
     return rows.map(function (r) { return "<div><span>" + esc(r[0]) + "</span><span>" + esc(r[1]) + "</span></div>"; }).join("") +
-      '<div class="ck-total"><span>Total today</span><span>' + naira(total()) + "</span></div>";
+      '<div class="ck-total"><span>Total today</span><span>' + naira(total()) + (needsDelivery() && !stateNow() ? " + delivery" : "") + "</span></div>";
   }
 
   function sizeButtons(box, chosen, onPick) {
@@ -511,8 +522,11 @@
   form.querySelectorAll('input[name="distribution"]').forEach(function (r) { r.addEventListener("change", patronFields); });
 
   function show(step) {
-    $("ck-order").hidden = step !== "order";
-    $("ck-details").hidden = step !== "details";
+    var both = !!current().oneStep;  // one screen: the order and the details together, no Continue
+    $("ck-order").hidden = !both && step !== "order";
+    $("ck-details").hidden = !both && step !== "details";
+    $("ck-continue").hidden = both;
+    $("ck-details-head").hidden = both;
     window.scrollTo(0, 0);
     if (step === "details") {
       var physical = needsDelivery(), phone = physical || !current().noPhone;
@@ -553,7 +567,7 @@
     status.textContent = "";
     if (!form.reportValidity()) return;
     if (isLocal) { status.textContent = "This is the preview on your computer, so no payment starts here. Your order would be " + naira(total()) + "."; return; }
-    var data = { item: state.key, qty: state.qty, tees: SIZES.filter(function (s) { return state.tees[s]; }).map(function (s) { return s + ":" + state.tees[s]; }).join(","), posters: state.posters, cards: state.cards, tee_size: state.bundleTee };
+    var data = { item: state.key, src: (new URLSearchParams(location.search).get("src") || "").slice(0, 40), qty: state.qty, tees: SIZES.filter(function (s) { return state.tees[s]; }).map(function (s) { return s + ":" + state.tees[s]; }).join(","), posters: state.posters, cards: state.cards, tee_size: state.bundleTee };
     Array.prototype.forEach.call(form.elements, function (f) { if (f.name && !f.disabled && (f.type !== "radio" || f.checked)) data[f.name] = f.value; });
     pay.disabled = true;
     var label = pay.textContent;
@@ -581,9 +595,11 @@
     render();
   });
 
+  STATES.forEach(function (s) { var o = document.createElement("option"); o.textContent = s; $("c-state").appendChild(o); });
+  $("c-state").addEventListener("change", render);
   state.open.poster = true;
   render();
-  show(it.direct ? "details" : "order");
+  show(it.direct || it.oneStep ? "details" : "order");
   if (window.RD) RD.track("InitiateCheckout", { content_name: key, value: it.price, currency: "NGN" });
 })();
 </script>
