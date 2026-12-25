@@ -122,12 +122,19 @@ footer a{margin:0 8px;color:var(--muted)}
   <img src="/raindance/assets/brand/atogam-title-gold.webp" width="480" height="84" alt="A Tale of Gods and Men"></a>
 </header>
 <main class="wrap">
-  <section class="hero">
+  <section class="hero" id="sent" hidden>
+    <img class="cover" src="/raindance/assets/web/p-paperback.webp" width="636" height="720" alt="Ali: Raindance paperback">
+    <p class="eyebrow"><b>Ali: Raindance</b> · free sample</p>
+    <h1>check your inbox</h1>
+    <p class="sub">your two free sample chapters are on their way, from Gilbert Bassey.</p>
+    <p class="sub">if you don't see the email in a few minutes, check your Promotions or spam folder, and move it to your inbox so you get the next ones too.</p>
+  </section>
+  <section class="hero" id="signup">
     <img class="cover" src="/raindance/assets/web/p-paperback.webp" width="636" height="720" alt="Ali: Raindance paperback">
     <p class="eyebrow"><b>Ali: Raindance</b> · free sample</p>
     <h1>read two free sample chapters</h1>
-    <p class="sub">tell me where to send them. they open here straight away too.</p>
-    <form id="sample-form" name="raindance-sample" method="POST" action="/raindance/sample?joined=1#ali" data-netlify="true" netlify-honeypot="company">
+    <p class="sub">tell me where to send them, and they'll be in your inbox in a minute.</p>
+    <form id="sample-form" name="raindance-sample" method="POST" action="/raindance/chapters?sent=1" data-netlify="true" netlify-honeypot="company">
       <input type="hidden" name="form-name" value="raindance-sample">
       <input type="hidden" name="source" id="f-source" value="direct">
       <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
@@ -160,7 +167,12 @@ footer a{margin:0 8px;color:var(--muted)}
   src = src ? decodeURIComponent(src).replace(/[^\w.-]/g, "").slice(0, 40) : "direct";
   document.getElementById("f-source").value = src;
   var track = function (name, extra) { if (window.RD) RD.track(name, Object.assign({ content_name: "sample chapters", src: src }, extra)); };
-  track("ViewContent");
+  function showSent() {
+    document.getElementById("signup").hidden = true;
+    document.getElementById("sent").hidden = false;
+    window.scrollTo(0, 0);
+  }
+  if (/[?&]sent=1/.test(location.search)) showSent(); else track("ViewContent");
   var form = document.getElementById("sample-form"), btn = document.getElementById("f-go"), err = document.getElementById("f-err");
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -171,7 +183,7 @@ footer a{margin:0 8px;color:var(--muted)}
       .then(function (r) {
         if (!r.ok) throw new Error(r.status);
         track("Lead");
-        location.href = "/raindance/sample?joined=1&src=" + encodeURIComponent(src) + "#ali";
+        showSent();
       })
       .catch(function () {
         btn.disabled = false; btn.textContent = "SEND ME THE CHAPTERS";

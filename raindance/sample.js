@@ -21,12 +21,6 @@
 
   show(/rainmaker|13/i.test(location.hash) ? "rainmaker" : "ali", false);
 
-  // Just signed up on /raindance/chapters: say the chapters are on their way, with the PDF.
-  if (/[?&]joined=1/.test(location.search)) {
-    const note = document.getElementById("r-joined");
-    if (note) note.hidden = false;
-  }
-
   // SampleRead: fires once per chapter when its ending comes into view.
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(function (entries) {
