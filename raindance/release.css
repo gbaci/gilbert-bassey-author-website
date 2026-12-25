@@ -1561,6 +1561,9 @@ body.rd {
 .ck-add.is-on { background: transparent; color: var(--gold); }
 .ck-lines { padding-top: 12px; border-top: 1px solid var(--hair); display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--body); }
 .ck-box .ck-lines { padding-top: 0; border-top: 0; }
+/* One-screen checkout: the order summary sits in the form, just above Pay */
+.a-card .ck-lines { margin-top: 18px; border-top-color: var(--paper-rule); color: var(--paper-text); }
+.a-card .ck-lines .ck-total { border-top-color: var(--paper-rule); color: var(--paper-head); }
 .ck-lines > div { display: flex; justify-content: space-between; gap: 12px; }
 .ck-lines > div > span:last-child { flex-shrink: 0; text-align: right; }
 .ck-lines .ck-total { margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--hair); font-size: 17px; font-weight: 600; color: var(--head); }

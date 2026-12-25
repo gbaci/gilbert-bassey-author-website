@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/raindance/release.css?v=20261210b">
+    <link rel="stylesheet" href="/raindance/release.css?v=20261225a">
     <script src="/raindance/release.js?v=20261031b"></script>
 
     <!-- Meta Pixel Code -->
@@ -597,6 +597,8 @@
 
   STATES.forEach(function (s) { var o = document.createElement("option"); o.textContent = s; $("c-state").appendChild(o); });
   $("c-state").addEventListener("change", render);
+  // One screen: the summary moves under the form, so the last thing before Pay is what it all costs.
+  if (it.oneStep) form.insertBefore($("ck-lines-1"), $("c-pay"));
   state.open.poster = true;
   render();
   show(it.direct || it.oneStep ? "details" : "order");
