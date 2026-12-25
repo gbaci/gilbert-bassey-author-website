@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
-    <script src="/raindance/release.js?v=20261023a"></script>
+    <script src="/raindance/release.js?v=20261225a"></script>
 
     <!-- Meta Pixel Code -->
     <script>
@@ -157,13 +157,19 @@ h1{font-family:var(--cinzel);font-weight:600;color:var(--head);font-size:27px;li
 </footer>
 <script>
 (function () {
-  // Each ad links here with a tag, e.g. ?src=ig, so the order records which platform brought it.
+  // Each ad links here with a tag, e.g. ?src=s1_ig, so the order records which ad and platform brought it.
   var src = (location.search.match(/[?&]src=([^&]*)/) || [])[1];
-  if (!src) return;
-  src = decodeURIComponent(src).replace(/[^\w.-]/g, "").slice(0, 40);
-  document.querySelectorAll('a[href^="/raindance/checkout"]').forEach(function (a) { a.href += "&src=" + encodeURIComponent(src); });
+  src = src ? decodeURIComponent(src).replace(/[^\w.-]/g, "").slice(0, 40) : "";
+  var track = function (name, extra) { if (window.RD) RD.track(name, Object.assign({ content_name: "signed", src: src || "direct" }, extra)); };
+  document.querySelectorAll('a[href^="/raindance/checkout"]').forEach(function (a, i) {
+    if (src) a.href += "&src=" + encodeURIComponent(src);
+    // Step 1 of the funnel: they tapped an order button ("top" or "bottom" of the page).
+    a.addEventListener("click", function () { track("OrderTap", { button: i === 0 ? "top" : "bottom" }); });
+  });
+  var sample = document.querySelector('a[href^="/raindance/sample"]');
+  if (sample) sample.addEventListener("click", function () { track("SampleTap"); });
+  track("ViewContent", { value: 10000, currency: "NGN" });
 })();
-if (window.RD) RD.track("ViewContent", { content_name: "signed", value: 10000, currency: "NGN" });
 </script>
 </body>
 </html>

@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/raindance/release.css?v=20261225a">
-    <script src="/raindance/release.js?v=20261031b"></script>
+    <script src="/raindance/release.js?v=20261225a"></script>
 
     <!-- Meta Pixel Code -->
     <script>
@@ -566,6 +566,7 @@
     var status = $("c-status"), pay = $("c-pay");
     status.textContent = "";
     if (!form.reportValidity()) return;
+    step("AddPaymentInfo", { value: total(), currency: "NGN", qty: state.qty, state: stateNow() });
     if (isLocal) { status.textContent = "This is the preview on your computer, so no payment starts here. Your order would be " + naira(total()) + "."; return; }
     var data = { item: state.key, src: (new URLSearchParams(location.search).get("src") || "").slice(0, 40), qty: state.qty, tees: SIZES.filter(function (s) { return state.tees[s]; }).map(function (s) { return s + ":" + state.tees[s]; }).join(","), posters: state.posters, cards: state.cards, tee_size: state.bundleTee };
     Array.prototype.forEach.call(form.elements, function (f) { if (f.name && !f.disabled && (f.type !== "radio" || f.checked)) data[f.name] = f.value; });
@@ -597,12 +598,21 @@
 
   STATES.forEach(function (s) { var o = document.createElement("option"); o.textContent = s; $("c-state").appendChild(o); });
   $("c-state").addEventListener("change", render);
+
+  // Funnel steps (25 Dec 2026), each with the ad's src tag, for Meta, TikTok, and Google Analytics.
+  var SRC = (new URLSearchParams(location.search).get("src") || "direct").replace(/[^\w.-]/g, "").slice(0, 40);
+  function step(name, extra) { if (window.RD) RD.track(name, Object.assign({ content_name: key, src: SRC }, extra)); }
+  var formStarted = false;
+  form.addEventListener("input", function () { if (!formStarted) { formStarted = true; step("CheckoutFormStart"); } });
+  $("c-state").addEventListener("change", function () {
+    if (stateNow()) step("StateChosen", { state: stateNow(), zone: stateNow() === "Lagos" ? "lagos" : "outside_lagos", delivery: delivery() });
+  });
   // One screen: the summary moves under the form, so the last thing before Pay is what it all costs.
   if (it.oneStep) form.insertBefore($("ck-lines-1"), $("c-pay"));
   state.open.poster = true;
   render();
   show(it.direct || it.oneStep ? "details" : "order");
-  if (window.RD) RD.track("InitiateCheckout", { content_name: key, value: it.price, currency: "NGN" });
+  step("InitiateCheckout", { value: it.price, currency: "NGN" });
 })();
 </script>
 </body>

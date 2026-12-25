@@ -27,7 +27,7 @@
   if (!signed) root.classList.add("is-unsigned");
 
   // Pixels: Meta standard events go through "track", everything else through "trackCustom".
-  const META_STANDARD = { ViewContent: 1, InitiateCheckout: 1, Lead: 1, Purchase: 1 };
+  const META_STANDARD = { ViewContent: 1, InitiateCheckout: 1, AddPaymentInfo: 1, Lead: 1, Purchase: 1 };
   const TIKTOK_NAMES = { Lead: "SubmitForm", Purchase: "CompletePayment" };
   function track(name, params) {
     params = Object.assign({ content_id: "ali-raindance" }, params);

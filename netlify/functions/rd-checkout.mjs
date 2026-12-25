@@ -2,7 +2,7 @@
 // details here as JSON; we work out the price ourselves, start a Paystack transaction with the
 // order in its metadata, and answer with the URL of Paystack's payment page.
 
-import { PRODUCTS, TEE_SIZES, STATES, available, cleanExtras, deliveryFee, hasExtras, orderTotal, initializeTransaction } from "../lib/raindance-shop.mjs";
+import { PRODUCTS, TEE_SIZES, STATES, available, cleanExtras, deliveryFee, hasExtras, orderTotal, initializeTransaction, recordCheckoutStart } from "../lib/raindance-shop.mjs";
 
 const reply = (status, body) => ({ statusCode: status, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 const clean = (v, max = 300) => String(v || "").trim().slice(0, max);
@@ -71,12 +71,14 @@ export const handler = async (event) => {
 
   if (needsDelivery) meta.delivery = String(deliveryFee(meta.state));
   const site = returnSite(event);
-  const url = await initializeTransaction({
+  const amount = orderTotal(item, meta.qty, extras, needsDelivery ? deliveryFee(meta.state) : 0);
+  const started = await initializeTransaction({
     email,
-    amountNaira: orderTotal(item, meta.qty, extras, needsDelivery ? deliveryFee(meta.state) : 0),
+    amountNaira: amount,
     callbackUrl: `${site}/.netlify/functions/rd-paystack-return`,
     metadata: meta,
   });
-  if (!url) return reply(502, { error: "We couldn't start the payment. Please try again in a minute." });
-  return reply(200, { url });
+  if (!started) return reply(502, { error: "We couldn't start the payment. Please try again in a minute." });
+  await recordCheckoutStart(meta, started.reference, amount);
+  return reply(200, { url: started.url });
 };

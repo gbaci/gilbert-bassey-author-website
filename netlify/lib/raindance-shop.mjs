@@ -118,7 +118,7 @@ function secretKey() {
   return key;
 }
 
-/** Start a Paystack payment; returns the URL of Paystack's payment page, or null. */
+/** Start a Paystack payment; returns { url, reference } for Paystack's payment page, or null. */
 export async function initializeTransaction({ email, amountNaira, callbackUrl, metadata }) {
   const res = await fetch(`${PAYSTACK_API}/transaction/initialize`, {
     method: "POST",
@@ -130,7 +130,21 @@ export async function initializeTransaction({ email, amountNaira, callbackUrl, m
     console.error("Paystack initialize failed", res.status, body?.message);
     return null;
   }
-  return body.data.authorization_url;
+  return { url: body.data.authorization_url, reference: body.data.reference };
+}
+
+/**
+ * Note a checkout that reached Paystack in Raindance Deliveries → Checkout started, so unfinished
+ * orders can be followed up. Never holds up the buyer: gives up after 3 seconds.
+ */
+export async function recordCheckoutStart(meta, reference, amount) {
+  const product = PRODUCTS[meta.item];
+  const payload = {
+    form_name: "raindance-checkout-started", id: reference, created_at: new Date().toISOString(),
+    data: { src: meta.src, product: product ? product.name : meta.item, qty: meta.qty, amount, name: meta.name,
+      email: meta.email, phone: meta.phone, city: meta.city, state: meta.state },
+  };
+  await Promise.race([forwardToSheet(payload), new Promise((r) => setTimeout(r, 3000))]);
 }
 
 /** Ask Paystack directly what happened to a payment. */
