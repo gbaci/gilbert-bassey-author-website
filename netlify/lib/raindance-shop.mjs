@@ -18,6 +18,9 @@ const ML_API = "https://connect.mailerlite.com/api";
 const ML_BUYERS = "200694714855327093";   // ali: raindance buyers (buyer thank-you, review emails)
 const ML_PATRONS = "202839595744757187";  // ali: raindance founding patrons (patron thank-you + form)
 const ML_EBOOK = "202850623440290905";    // ali: raindance ebook buyers (download email from 1 January)
+// Signed-copy checkouts that reached Paystack. Removed again on payment, so anyone still in it an hour
+// later hasn't paid: the MailerLite automation "raindance unfinished order" emails them once.
+const ML_CHECKOUT = "207820957426910242"; // raindance checkout started (unpaid)
 
 // Prices in naira. `physical` products need a Nigerian delivery address; `maxQty` 1 means no quantity box.
 export const PRODUCTS = {
@@ -136,7 +139,8 @@ export async function initializeTransaction({ email, amountNaira, callbackUrl, m
 
 /**
  * Note a checkout that reached Paystack in Raindance Deliveries → Checkout started, so unfinished
- * orders can be followed up. Never holds up the buyer: gives up after 3 seconds.
+ * orders can be followed up, and (signed copies only) add them to the MailerLite "checkout started"
+ * group for the one reminder email. Never holds up the buyer: gives up after 3 seconds.
  */
 export async function recordCheckoutStart(meta, reference, amount) {
   const product = PRODUCTS[meta.item];
@@ -145,7 +149,9 @@ export async function recordCheckoutStart(meta, reference, amount) {
     data: { src: meta.src, product: product ? product.name : meta.item, qty: meta.qty, amount, name: meta.name,
       email: meta.email, phone: meta.phone, city: meta.city, state: meta.state },
   };
-  await Promise.race([forwardToSheet(payload), new Promise((r) => setTimeout(r, 3000))]);
+  const jobs = [forwardToSheet(payload)];
+  if (meta.item === "signed") jobs.push(addToGroup(meta.email, meta.name, ML_CHECKOUT));
+  await Promise.race([Promise.all(jobs), new Promise((r) => setTimeout(r, 3000))]);
 }
 
 /** Ask Paystack directly what happened to a payment. */
@@ -200,6 +206,7 @@ export async function recordOrder(tx) {
       },
     }),
     addToMailerLite(email, data.name, m.item, [product.group, product.extraGroup].filter(Boolean)),
+    removeFromGroup(email, ML_CHECKOUT),
   ]);
   return { item: m.item, saved: saved && patronSaved };
 }
@@ -227,6 +234,38 @@ async function forwardToSheet(payload) {
     console.error(`sale ${payload.id}: ${err}`);
   }
   return false;
+}
+
+/** Add someone to one MailerLite group without touching their other fields. */
+async function addToGroup(email, name, group) {
+  const key = process.env.MAILERLITE_API_KEY;
+  if (!key) return;
+  try {
+    const res = await fetch(`${ML_API}/subscribers`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ email, fields: name ? { name } : {}, groups: [group] }),
+    });
+    if (!res.ok) console.error("MailerLite group add failed", res.status, (await res.text()).slice(0, 200));
+  } catch (err) {
+    console.error("MailerLite group add failed", err);
+  }
+}
+
+/** Take someone out of a MailerLite group (e.g. "checkout started" once they've paid). */
+async function removeFromGroup(email, group) {
+  const key = process.env.MAILERLITE_API_KEY;
+  if (!key) return;
+  const headers = { Authorization: `Bearer ${key}`, Accept: "application/json" };
+  try {
+    const found = await fetch(`${ML_API}/subscribers/${encodeURIComponent(email)}`, { headers });
+    if (!found.ok) return;
+    const id = (await found.json()).data.id;
+    const res = await fetch(`${ML_API}/subscribers/${id}/groups/${group}`, { method: "DELETE", headers });
+    if (!res.ok && res.status !== 404) console.error("MailerLite group remove failed", res.status);
+  } catch (err) {
+    console.error("MailerLite group remove failed", err);
+  }
 }
 
 async function addToMailerLite(email, name, item, groups) {
