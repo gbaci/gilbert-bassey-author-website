@@ -34,9 +34,10 @@ export const PRODUCTS = {
   offer: { name: "Ali: Raindance (Signed Paperback, General List ₦6,500 Offer)", price: 6500, physical: true, extras: true, maxQty: 10,
     group: ML_BUYERS, until: "2026-12-25T00:00:00+01:00" },
   // Hidden: the signed-paperback Meta ads (25 Dec 2026), via /raindance/order. No extras, one-screen checkout.
-  // Signed copies end 31 December, 11:59 pm Lagos time. To extend, move `until` here AND in checkout.html.
+  // The ads say signed copies end 31 December, but the checkout stays open after that (Gilbert, 25 Dec 2026).
+  // To close it, add until: "<date>" here AND in checkout.html.
   signed: { name: "Ali: Raindance (Signed Paperback, Sales Ad)", price: 10000, physical: true, maxQty: 10,
-    group: ML_BUYERS, until: "2027-01-01T00:00:00+01:00" },
+    group: ML_BUYERS },
 };
 
 export const TEE_SIZES = ["S", "M", "L", "XL", "XXL"];
