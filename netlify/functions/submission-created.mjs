@@ -23,6 +23,7 @@ const ROUTES = {
 const ML_API = "https://connect.mailerlite.com/api";
 const ML_GROUPS = {
   "raindance-signed-copy": "207636803953362328",          // MailerLite group "rd signed-copy ad"
+  "raindance-sample": "207831589184341304",               // /raindance/chapters → "rd sample chapters" (3 welcome emails, the PDF)
 };
 
 async function addToMailerLite(payload) {
@@ -38,7 +39,8 @@ async function addToMailerLite(payload) {
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
         email,
-        fields: { name: String(d.name || "").trim(), country: String(d.country || "").trim() },
+        // Only send fields that were filled in, so a blank never wipes what MailerLite already has.
+        fields: Object.fromEntries(Object.entries({ name: String(d.name || "").trim(), country: String(d.country || "").trim() }).filter(([, v]) => v)),
         groups: [group],
       }),
     });
