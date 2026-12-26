@@ -73,8 +73,10 @@ header img{height:30px;width:auto}
 
 .hero{text-align:center;padding:14px 0 26px}
 .mock{display:block;width:100%;height:auto;max-width:250px;margin:0 auto;border-radius:6px}
-.eyebrow{font-family:var(--cinzel);font-weight:600;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
-.eyebrow b{color:var(--gold);font-weight:600}
+.eyebrow{font-family:var(--cinzel);font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.offer{font-size:19px;color:var(--cream);margin-top:16px}
+.offer b{font-family:var(--cinzel);font-weight:700;color:var(--gold);font-size:21px;letter-spacing:.02em}
+.offer2{font-size:16.5px;color:var(--soft);margin-top:2px}
 h1{font-family:var(--cinzel);font-weight:600;color:var(--head);font-size:27px;line-height:1.2;letter-spacing:.01em;text-wrap:balance}
 .price{font-family:var(--cinzel);font-weight:700;color:var(--gold);font-size:26px;letter-spacing:.02em;margin-top:14px}
 .cover2{display:block;width:170px;height:auto;margin:0 auto;border-radius:3px;box-shadow:0 14px 40px rgba(0,0,0,.6)}
@@ -95,10 +97,11 @@ h1{font-family:var(--cinzel);font-weight:600;color:var(--head);font-size:27px;li
 /* quotes carousel */
 .track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -22px;padding:0 22px 4px}
 .track::-webkit-scrollbar{display:none}
-.q{flex:0 0 88%;scroll-snap-align:center;background:var(--box);border:1px solid var(--hair);border-left:2px solid var(--gold-line);padding:18px;border-radius:2px;display:flex;flex-direction:column;justify-content:space-between}
-.q blockquote{color:var(--cream);font-size:16.5px;line-height:1.5}
-.q .by{margin-top:12px;font-family:var(--cinzel);font-size:11.5px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
-.q .by small{display:block;font-family:var(--spectral);text-transform:none;letter-spacing:0;font-size:13px;color:var(--muted);margin-top:2px}
+.q{flex:0 0 88%;scroll-snap-align:center;padding:4px 6px 0;display:flex;flex-direction:column;justify-content:space-between}
+.q blockquote{color:var(--cream);font-size:18px;line-height:1.5;font-style:italic;font-weight:300}
+.q blockquote:before{content:"\201C";display:block;font-family:Georgia,serif;font-style:normal;font-size:54px;line-height:.8;color:var(--gold);margin-bottom:4px}
+.q .by{margin-top:14px;font-size:15.5px;color:var(--head)}
+.q .by small{display:block;font-size:14px;color:var(--muted);margin-top:0}
 .nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
 .nav button{width:40px;height:40px;border-radius:50%;background:transparent;border:1px solid var(--gold-line);color:var(--gold);font-size:17px;cursor:pointer}
 .nav span{font-family:var(--cinzel);font-size:12px;letter-spacing:.15em;color:var(--muted);min-width:56px;text-align:center}
@@ -159,13 +162,11 @@ button.btn[disabled]{opacity:.6}
 
   <section class="hero">
     <img class="mock" src="/raindance/assets/web/mockup-front-back-600.webp" width="600" height="600" alt="Ali: Raindance paperback, front and back">
-    <p class="eyebrow"><b>Ali: Raindance</b> · signed paperback</p>
+    <p class="eyebrow">book one of A Tale of Gods and Men</p>
     <h1>order by 31 December to get a signed copy</h1>
-    <p class="gift" style="margin-top:8px">plus a free gift from the story's world</p>
-    <p class="price">₦13,500</p>
-    <p class="incl">(delivery included)</p>
+    <p class="offer"><b>₦13,500</b>, delivery included</p>
+    <p class="offer2">with a free gift from the story's world</p>
     <a class="btn" href="/raindance/checkout?item=signed">ORDER MY SIGNED COPY</a>
-    <p class="small">🔒&nbsp; secure payment with Paystack</p>
   </section>
 
   <section class="sec story">
@@ -186,23 +187,22 @@ button.btn[disabled]{opacity:.6}
   <section class="sec">
     <p class="label">what early readers said</p>
     <div class="track" id="track">
-      <div class="q"><blockquote>“Just finished your book, I’m still in the position I took when I started it. This is raw, undiluted, intense. I was hooked from beginning to the end. It felt like I was watching the events play out from somewhere nearby, like I was a part of the happenings in the story. You captured everything we as Nigerians are facing now. It’s giving superhero comic plus historical fiction.”</blockquote><p class="by">Rejoice Fiemos<small>Beta reader</small></p></div>
-      <div class="q"><blockquote>“I finished this book and immediately sat there staring at the wall for a few minutes... that ending does something to you... Taking a superhero story and grounding it so deeply in the Nigerian experience... the corruption, the poverty, the mob justice, the power cuts, all of it... makes it feel so real and so urgent in a way that most genre fiction doesn’t even attempt... I have so many questions and zero patience.”</blockquote><p class="by">Godswill Ogabo Ogbanuko<small>@writtenbygodswill · Beta reader</small></p></div>
-      <div class="q"><blockquote>“The setting was vivid, and the situations felt realistic because they reflect many of the challenges we are currently facing in this country. At times, it almost felt as though you had predicted events that would later happen in reality.”</blockquote><p class="by">Haliyah<small>@_hhaliyah · Beta reader</small></p></div>
-      <div class="q"><blockquote>“I was glued from the beginning.”</blockquote><p class="by">@StanleyOkwoyo<small>Beta reader</small></p></div>
-      <div class="q"><blockquote>“I am reading your manuscript all the way from Cameroon... The scenarios in the book are so relatable... I am looking forward to book 2 like mad.”</blockquote><p class="by">Yusuf<small>Beta reader</small></p></div>
-      <div class="q"><blockquote>“They don’t feel like they’re just there to move the plot forward, they feel like people with their own motivations, flaws and personalities.”</blockquote><p class="by">Maxwell Lee<small>@leejuni0r · Beta reader</small></p></div>
-      <div class="q"><blockquote>“I can imagine a film series about it.”</blockquote><p class="by">Fadekemi W.A<small>@fade_writes · Beta reader</small></p></div>
-      <div class="q"><blockquote>“...more bite than a typical genre novel.”</blockquote><p class="by">Toyosi<small>@Queen_tee_____ · Beta reader</small></p></div>
-      <div class="q"><blockquote>“It was a wonderful read and an ambitious concept!!!”</blockquote><p class="by">Praise Abraham<small>@peculiarpraisebooks · Beta reader</small></p></div>
+      <div class="q"><blockquote>Just finished your book, I’m still in the position I took when I started it. This is raw, undiluted, intense. I was hooked from beginning to the end. It felt like I was watching the events play out from somewhere nearby, like I was a part of the happenings in the story. You captured everything we as Nigerians are facing now. It’s giving superhero comic plus historical fiction.</blockquote><p class="by">Rejoice Fiemos<small>Beta reader</small></p></div>
+      <div class="q"><blockquote>I finished this book and immediately sat there staring at the wall for a few minutes... that ending does something to you... Taking a superhero story and grounding it so deeply in the Nigerian experience... the corruption, the poverty, the mob justice, the power cuts, all of it... makes it feel so real and so urgent in a way that most genre fiction doesn’t even attempt... I have so many questions and zero patience.</blockquote><p class="by">Godswill Ogabo Ogbanuko<small>@writtenbygodswill · Beta reader</small></p></div>
+      <div class="q"><blockquote>The setting was vivid, and the situations felt realistic because they reflect many of the challenges we are currently facing in this country. At times, it almost felt as though you had predicted events that would later happen in reality.</blockquote><p class="by">Haliyah<small>@_hhaliyah · Beta reader</small></p></div>
+      <div class="q"><blockquote>I was glued from the beginning.</blockquote><p class="by">@StanleyOkwoyo<small>Beta reader</small></p></div>
+      <div class="q"><blockquote>I am reading your manuscript all the way from Cameroon... The scenarios in the book are so relatable... I am looking forward to book 2 like mad.</blockquote><p class="by">Yusuf<small>Beta reader</small></p></div>
+      <div class="q"><blockquote>They don’t feel like they’re just there to move the plot forward, they feel like people with their own motivations, flaws and personalities.</blockquote><p class="by">Maxwell Lee<small>@leejuni0r · Beta reader</small></p></div>
+      <div class="q"><blockquote>I can imagine a film series about it.</blockquote><p class="by">Fadekemi W.A<small>@fade_writes · Beta reader</small></p></div>
+      <div class="q"><blockquote>...more bite than a typical genre novel.</blockquote><p class="by">Toyosi<small>@Queen_tee_____ · Beta reader</small></p></div>
+      <div class="q"><blockquote>It was a wonderful read and an ambitious concept!!!</blockquote><p class="by">Praise Abraham<small>@peculiarpraisebooks · Beta reader</small></p></div>
     </div>
     <div class="nav"><button id="prev" aria-label="Previous quote">←</button><span id="count">1 of 9</span><button id="next" aria-label="Next quote">→</button></div>
   </section>
 
   <section class="sec" style="text-align:center">
     <img class="cover2" src="/raindance/assets/web/cover-front-800.jpg" width="800" height="1236" loading="lazy" alt="Ali: Raindance front cover">
-    <p class="price">₦13,500</p>
-    <p class="incl">(delivery included)</p>
+    <p class="offer" style="margin-top:18px"><b>₦13,500</b>, delivery included</p>
     <a class="btn" href="/raindance/checkout?item=signed">ORDER MY SIGNED COPY</a>
     <p class="small">after 31 December, copies won't be signed.</p>
   </section>
@@ -216,8 +216,8 @@ button.btn[disabled]{opacity:.6}
   <section class="sec free">
     <div id="ask">
       <p class="label">not ready yet?</p>
-      <h2>read two chapters free</h2>
-      <p>one from Ali, one from the Rainmaker. tell me who to send them to, and they're yours right away.</p>
+      <h2>read two free sample chapters</h2>
+      <p>one introduces the protagonist, Ali. the other introduces the antagonist, the Rainmaker.</p>
       <form id="sample-form" name="raindance-sample" method="POST" action="/raindance/chapters?sent=1" data-netlify="true" netlify-honeypot="company">
         <input type="hidden" name="form-name" value="raindance-sample">
         <input type="hidden" name="source" id="f-source" value="order">
