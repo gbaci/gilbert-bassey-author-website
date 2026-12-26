@@ -118,6 +118,7 @@ h1{font-family:var(--cinzel);font-weight:600;color:var(--head);font-size:27px;li
 /* free chapters, last */
 .free p.pair{margin:0 auto 12px}
 .free p.pair span{display:block}
+.free p.pair b{color:var(--head);font-weight:600}
 .free{text-align:center}
 .free h2{font-family:var(--cinzel);font-weight:600;color:var(--head);font-size:20px;margin-bottom:6px;text-wrap:balance}
 .free p{font-size:16.5px;color:var(--soft)}
@@ -225,8 +226,8 @@ button.btn[disabled]{opacity:.6}
     <div id="ask">
       <p class="label">not ready yet?</p>
       <h2>read two free sample chapters</h2>
-      <p class="pair"><span>one introduces Ali, the protagonist</span> <span>who wants nothing to do</span> <span>with the country.</span></p>
-      <p class="pair"><span>the other introduces the Rainmaker,</span> <span>the antagonist who wants to burn</span> <span>it all to the ground.</span></p>
+      <p class="pair"><span>one introduces <b>Ali</b>, the protagonist</span> <span>who wants nothing to do</span> <span>with the country.</span></p>
+      <p class="pair"><span>the other introduces <b>the Rainmaker</b>,</span> <span>the antagonist who wants to burn</span> <span>it all to the ground.</span></p>
       <form id="sample-form" name="raindance-sample" method="POST" action="/raindance/chapters?sent=1" data-netlify="true" netlify-honeypot="company">
         <input type="hidden" name="form-name" value="raindance-sample">
         <input type="hidden" name="source" id="f-source" value="order">
