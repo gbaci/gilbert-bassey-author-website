@@ -39,7 +39,9 @@ export const PRODUCTS = {
   // Hidden: the signed-paperback Meta ads (25 Dec 2026), via /raindance/order. No extras, one-screen checkout.
   // The ads say signed copies end 31 December, but the checkout stays open after that (Gilbert, 25 Dec 2026).
   // To close it, add until: "<date>" here AND in checkout.html.
-  signed: { name: "Ali: Raindance (Signed Paperback, Sales Ad)", price: 10000, physical: true, maxQty: 10,
+  // From 26 Dec 2026: ₦13,500 per copy, delivery included anywhere in Nigeria (was ₦10,000 + delivery).
+  // `oldPrice` lets an order started at the old price, and paid after the change, still be recorded.
+  signed: { name: "Ali: Raindance (Signed Paperback, Sales Ad)", price: 13500, oldPrice: 10000, freeDelivery: true, physical: true, maxQty: 10,
     group: ML_BUYERS },
 };
 
@@ -102,13 +104,15 @@ export const DELIVERY_OTHER = 5500;
 export const STATES = ["Abia", "Adamawa", "Akwa Ibom", "Anambra", "Bauchi", "Bayelsa", "Benue", "Borno", "Cross River", "Delta",
   "Ebonyi", "Edo", "Ekiti", "Enugu", "FCT (Abuja)", "Gombe", "Imo", "Jigawa", "Kaduna", "Kano", "Katsina", "Kebbi", "Kogi", "Kwara",
   "Lagos", "Nasarawa", "Niger", "Ogun", "Ondo", "Osun", "Oyo", "Plateau", "Rivers", "Sokoto", "Taraba", "Yobe", "Zamfara"];
-export const deliveryFee = (state) => (state === "Lagos" ? DELIVERY_LAGOS : DELIVERY_OTHER);
+const zoneFee = (state) => (state === "Lagos" ? DELIVERY_LAGOS : DELIVERY_OTHER);
+/** The delivery fee for an order: nothing for products with delivery included (when there are no extras). */
+export const deliveryFee = (state, item, x) => (PRODUCTS[item]?.freeDelivery && !(x && hasExtras(x)) ? 0 : zoneFee(state));
 
 /** The whole order's price in naira, delivery included. This is the only place a total is worked out.
  *  `delivery` is the delivery fee in naira (0 when nothing ships, and for orders started before delivery was charged). */
-export function orderTotal(item, qty, x, delivery = 0) {
+export function orderTotal(item, qty, x, delivery = 0, unit = PRODUCTS[item].price) {
   const p = PRODUCTS[item];
-  return delivery + p.price * qty + teeCount(x) * (p.teePrice || TEE_PRICE) + x.posters.length * (p.posterPrice || POSTER_PRICE) + (x.cards ? CARDS_PRICE : 0);
+  return delivery + unit * qty + teeCount(x) * (p.teePrice || TEE_PRICE) + x.posters.length * (p.posterPrice || POSTER_PRICE) + (x.cards ? CARDS_PRICE : 0);
 }
 
 export function available(key) {
@@ -181,8 +185,12 @@ export async function recordOrder(tx) {
   if (!tx || tx.status !== "success" || tx.currency !== "NGN" || !product) return null;
   const extras = cleanExtras(m.item, m);
   // Orders started before 25 Dec 2026 carry no `delivery` in their metadata and paid none.
-  const delivery = m.delivery ? deliveryFee(m.state) : 0;
-  const total = orderTotal(m.item, qty, extras, delivery);
+  // Orders started after 26 Dec 2026 carry the unit `price` they were charged; older ones were at
+  // `oldPrice` (when the product has one) with the zone delivery fee.
+  const current = m.price && Number(m.price) === product.price;
+  const unit = current || !product.oldPrice ? product.price : product.oldPrice;
+  const delivery = !m.delivery ? 0 : current ? deliveryFee(m.state, m.item, extras) : zoneFee(m.state);
+  const total = orderTotal(m.item, qty, extras, delivery, unit);
   if (tx.amount !== total * 100) {
     console.error("Paystack amount mismatch", { reference: tx.reference, item: m.item, qty, got: tx.amount });
     return null;
@@ -190,7 +198,7 @@ export async function recordOrder(tx) {
 
   const email = String(tx.customer?.email || m.email || "").trim().toLowerCase();
   const data = {
-    item: m.item, product: (tx.domain === "test" ? "TEST: " : "") + orderLabel(product, extras) + (delivery ? ` · delivery ₦${delivery.toLocaleString("en-NG")} paid` : "") + (m.src ? ` · src ${m.src}` : ""), qty, amount: total, name: m.name || "", email,
+    item: m.item, product: (tx.domain === "test" ? "TEST: " : "") + orderLabel(product, extras) + (delivery ? ` · delivery ₦${delivery.toLocaleString("en-NG")} paid` : m.delivery && current && product.freeDelivery ? " · delivery included" : "") + (m.src ? ` · src ${m.src}` : ""), qty, amount: total, name: m.name || "", email,
     phone: m.phone || "", address: m.address || "", city: m.city || "", state: m.state || "",
     tee_size: teeSummary(extras) || m.tee_size || "",
   };

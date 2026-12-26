@@ -195,7 +195,7 @@
                                 <select id="c-state" name="state" autocomplete="address-level1" required><option value="">Choose</option></select>
                             </div>
                         </div>
-                        <p class="f-hint">Delivery is ₦3,500 in Lagos and ₦5,500 anywhere else in Nigeria, paid with your order.</p>
+                        <p class="f-hint" id="c-delivery-hint">Delivery is ₦3,500 in Lagos and ₦5,500 anywhere else in Nigeria, paid with your order.</p>
                     </div>
                     <div data-show="patron" class="f-form" hidden>
                         <p class="a-label" style="padding-top:6px">Who should give out your copies?</p>
@@ -268,7 +268,8 @@
     // General-list ₦6,500 price test (22 Dec 2026). Hidden: only linked from that email. No draw, no automatic end.
     offer: { name: "Signed paperback", label: "Signed paperback", price: 6500, was: 10000, img: A + "p-paperback.webp", physical: true, qty: true, extras: true, lead: "Signed, with a gift from the story's world. ₦6,500 instead of ₦10,000.", until: "2026-12-25T00:00:00+01:00", ended: ["This offer has ended", "The ₦6,500 price ended on Thursday 24 December at 11:59 pm. You can still get a signed copy on the <a href=\"/raindance#editions\">book page</a>."] },
     // The signed-paperback Meta ads (25 Dec 2026), linked from /raindance/order. No extras, everything on one screen.
-    signed: { name: "Signed paperback", label: "Signed paperback", price: 10000, img: A + "p-paperback.webp", physical: true, qty: true, oneStep: true, lead: "Signed by me, with a free gift from the story's world.", ended: ["Signed copies have ended", "Copies ordered after 31 December aren't signed. You can still get the book on the <a href=\"/raindance#editions\">book page</a>."] }
+    // From 26 Dec 2026: ₦13,500 per copy with delivery included anywhere in Nigeria (keep in step with raindance-shop.mjs).
+    signed: { name: "Signed paperback", label: "Signed paperback", price: 13500, img: A + "p-paperback.webp", physical: true, qty: true, oneStep: true, freeDelivery: true, lead: "Signed by me, delivered anywhere in Nigeria, with a free gift from the story's world.", ended: ["Signed copies have ended", "Copies ordered after 31 December aren't signed. You can still get the book on the <a href=\"/raindance#editions\">book page</a>."] }
   };
   var EDITIONS = ["ebook", "paperback", "hardcover"];
   // Delivery, one fee per order. Keep in step with netlify/lib/raindance-shop.mjs, which is what Paystack charges.
@@ -312,7 +313,7 @@
   function hasExtras() { return teeCount() > 0 || state.posters.length > 0 || state.cards; }
   function needsDelivery() { return !!current().physical || hasExtras(); }
   function stateNow() { return $("c-state").value; }
-  function delivery() { return needsDelivery() && stateNow() ? (stateNow() === "Lagos" ? DELIVERY_LAGOS : DELIVERY_OTHER) : 0; }
+  function delivery() { return current().freeDelivery && !hasExtras() ? 0 : needsDelivery() && stateNow() ? (stateNow() === "Lagos" ? DELIVERY_LAGOS : DELIVERY_OTHER) : 0; }
   function total() {
     return delivery() + current().price * state.qty + teeCount() * teeP() + state.posters.length * posterP() + (state.cards ? CARDS : 0);
   }
@@ -327,9 +328,10 @@
     var n = state.posters.length;
     if (n) rows.push([n === 1 ? "1 poster" : n + " posters", naira(n * posterP())]);
     if (state.cards) rows.push(["All 8 character cards and front page", naira(CARDS)]);
-    if (needsDelivery()) rows.push(["Delivery", stateNow() ? naira(delivery()) + (stateNow() === "Lagos" ? " (Lagos)" : " (outside Lagos)") : "₦3,500 Lagos · ₦5,500 elsewhere"]);
+    if (needsDelivery() && current().freeDelivery && !hasExtras()) rows.push(["Delivery", "Included"]);
+    else if (needsDelivery()) rows.push(["Delivery", stateNow() ? naira(delivery()) + (stateNow() === "Lagos" ? " (Lagos)" : " (outside Lagos)") : "₦3,500 Lagos · ₦5,500 elsewhere"]);
     return rows.map(function (r) { return "<div><span>" + esc(r[0]) + "</span><span>" + esc(r[1]) + "</span></div>"; }).join("") +
-      '<div class="ck-total"><span>Total today</span><span>' + naira(total()) + (needsDelivery() && !stateNow() ? " + delivery" : "") + "</span></div>";
+      '<div class="ck-total"><span>Total today</span><span>' + naira(total()) + (needsDelivery() && !stateNow() && !current().freeDelivery ? " + delivery" : "") + "</span></div>";
   }
 
   function sizeButtons(box, chosen, onPick) {
@@ -386,6 +388,7 @@
     $("ck-price").innerHTML = (c.was ? '<s class="ck-was">' + esc(naira(c.was)) + "</s> " : "") + esc(naira(c.price));
     $("ck-lead").hidden = !c.lead;
     $("ck-lead").textContent = c.lead || "";
+    $("c-delivery-hint").textContent = c.freeDelivery ? "Delivery is included in the price, anywhere in Nigeria." : "Delivery is ₦3,500 in Lagos and ₦5,500 anywhere else in Nigeria, paid with your order.";
     $("ck-draw").hidden = !c.draw;
 
     var isEdition = EDITIONS.indexOf(state.key) >= 0;

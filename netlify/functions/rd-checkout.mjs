@@ -69,9 +69,10 @@ export const handler = async (event) => {
   if (product.teeSize && !TEE_SIZES.includes(meta.tee_size)) missing.push("a T-shirt size");
   if (missing.length) return reply(400, { error: "Please add " + missing.join(", ") + "." });
 
-  if (needsDelivery) meta.delivery = String(deliveryFee(meta.state));
+  if (needsDelivery) meta.delivery = String(deliveryFee(meta.state, item, extras));
+  meta.price = String(product.price);
   const site = returnSite(event);
-  const amount = orderTotal(item, meta.qty, extras, needsDelivery ? deliveryFee(meta.state) : 0);
+  const amount = orderTotal(item, meta.qty, extras, needsDelivery ? deliveryFee(meta.state, item, extras) : 0);
   const started = await initializeTransaction({
     email,
     amountNaira: amount,

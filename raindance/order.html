@@ -13,12 +13,12 @@
     <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order a signed copy | Ali: Raindance</title>
-    <meta name="description" content="Order the signed paperback of Ali: Raindance by 31 December, with a free gift from the story's world.">
+    <meta name="description" content="Order the signed paperback of Ali: Raindance by 31 December: ₦13,500, delivered anywhere in Nigeria, with a free gift from the story's world.">
     <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://gilbertbassey.com/raindance/order">
     <meta property="og:title" content="Order a signed copy | Ali: Raindance">
-    <meta property="og:description" content="Order the signed paperback of Ali: Raindance by 31 December, with a free gift from the story's world.">
+    <meta property="og:description" content="Order the signed paperback of Ali: Raindance by 31 December: ₦13,500, delivered anywhere in Nigeria, with a free gift from the story's world.">
     <meta property="og:image" content="https://gilbertbassey.com/images/ali-raindance-cover.jpg">
     <meta property="og:image:width" content="1035">
     <meta property="og:image:height" content="1600">
@@ -65,41 +65,86 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--ground);color:var(--body);font-family:var(--spectral);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+
 a{color:var(--link)}
 .wrap{max-width:460px;margin:0 auto;padding:0 22px}
 header{padding:16px 0 10px;text-align:center;border-bottom:1px solid var(--hair)}
 header img{height:30px;width:auto}
 
-/* first screen */
 .hero{text-align:center;padding:14px 0 26px}
 .mock{display:block;width:100%;height:auto;max-width:250px;margin:0 auto;border-radius:6px}
 .eyebrow{font-family:var(--cinzel);font-weight:600;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
 .eyebrow b{color:var(--gold);font-weight:600}
 h1{font-family:var(--cinzel);font-weight:600;color:var(--head);font-size:27px;line-height:1.2;letter-spacing:.01em;text-wrap:balance}
-.offer{margin:14px 0 4px;color:var(--cream)}
-.price{font-family:var(--cinzel);font-weight:700;color:var(--gold);font-size:22px;letter-spacing:.02em}
-.gift{font-size:16px;color:var(--soft);margin-top:4px;text-wrap:balance}
-.btn{display:flex;align-items:center;justify-content:center;height:56px;margin:20px 0 10px;background:var(--gold);color:#1a120c;font-family:var(--cinzel);font-weight:700;font-size:15px;letter-spacing:.12em;text-decoration:none;border-radius:2px}
+.price{font-family:var(--cinzel);font-weight:700;color:var(--gold);font-size:26px;letter-spacing:.02em;margin-top:14px}
+.incl{font-size:16.5px;color:var(--cream);margin-top:2px;text-wrap:balance}
+.gift{font-size:16px;color:var(--soft);margin-top:2px;text-wrap:balance}
+.btn{display:flex;align-items:center;justify-content:center;height:56px;margin:20px 0 10px;background:var(--gold);color:#1a120c;font-family:var(--cinzel);font-weight:700;font-size:15px;letter-spacing:.12em;text-decoration:none;border-radius:2px;border:0;width:100%;cursor:pointer}
+.btn-line{background:transparent;color:var(--gold);border:1px solid var(--gold-line)}
 .small{font-size:14.5px;color:var(--muted);line-height:1.45}
+.lock{display:inline-flex;align-items:center;gap:6px}
 
-/* story line */
-.story{border-top:1px solid var(--hair);padding:26px 0;text-align:center;font-style:italic;color:var(--cream);font-weight:300}
+.sec{border-top:1px solid var(--hair);padding:28px 0}
+.label{font-family:var(--cinzel);font-weight:600;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:14px}
+.hook{font-family:var(--cinzel);font-weight:600;color:var(--head);font-size:20px;line-height:1.35;text-align:center;margin-bottom:16px}
+.hook span{display:block}
+.story p{font-size:17px;margin-bottom:12px}
+.story p.g{color:var(--gold);font-style:italic}
 
-/* quotes */
-.quotes{border-top:1px solid var(--hair);padding:26px 0 10px}
-.label{font-family:var(--cinzel);font-weight:600;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:16px}
-.q{background:var(--box);border:1px solid var(--hair);border-left:2px solid var(--gold-line);padding:16px 18px;margin-bottom:12px;border-radius:2px}
-.q p{color:var(--cream);font-size:17px}
-.q span{display:block;margin-top:8px;font-family:var(--cinzel);font-size:11.5px;letter-spacing:.14em;color:var(--gold)}
+/* quotes carousel */
+.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -22px;padding:0 22px 4px}
+.track::-webkit-scrollbar{display:none}
+.q{flex:0 0 88%;scroll-snap-align:center;background:var(--box);border:1px solid var(--hair);border-left:2px solid var(--gold-line);padding:18px;border-radius:2px;display:flex;flex-direction:column;justify-content:space-between}
+.q blockquote{color:var(--cream);font-size:16.5px;line-height:1.5}
+.q .by{margin-top:12px;font-family:var(--cinzel);font-size:11.5px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.q .by small{display:block;font-family:var(--spectral);text-transform:none;letter-spacing:0;font-size:13px;color:var(--muted);margin-top:2px}
+.nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+.nav button{width:40px;height:40px;border-radius:50%;background:transparent;border:1px solid var(--gold-line);color:var(--gold);font-size:17px;cursor:pointer}
+.nav span{font-family:var(--cinzel);font-size:12px;letter-spacing:.15em;color:var(--muted);min-width:56px;text-align:center}
 
-/* answers */
-.answers{border-top:1px solid var(--hair);padding:26px 0 6px}
 .a{margin-bottom:18px}
 .a h3{font-family:var(--cinzel);font-weight:600;font-size:14px;letter-spacing:.06em;color:var(--head);margin-bottom:4px}
 .a p{font-size:16.5px}
 
-.close{border-top:1px solid var(--hair);padding:22px 0 34px;text-align:center}
+/* free chapters, last */
+.free{text-align:center}
+.free h2{font-family:var(--cinzel);font-weight:600;color:var(--head);font-size:20px;margin-bottom:6px}
+.free p{font-size:16.5px;color:var(--soft)}
+.free form{margin-top:16px;text-align:left}
+.free label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+.free input{width:100%;height:48px;background:#1d160f;border:1px solid var(--hair);color:var(--cream);font-family:var(--spectral);font-size:17px;padding:0 12px;border-radius:2px}
+.ready{display:none;text-align:center;padding:6px 0}
+.ready.on{display:block}
+.ready .tick{font-size:30px;color:var(--gold)}
+.ready h2{margin-top:4px}
+.later{font-size:14px;color:var(--muted);margin-top:8px}
 
+footer{border-top:1px solid var(--hair);padding:22px;text-align:center;font-size:13.5px;color:var(--muted)}
+footer a{margin:0 8px;color:var(--muted)}
+.hp{position:absolute;left:-9999px}
+.err{color:#f3a37a;font-size:15px;margin-top:6px;min-height:1em;text-align:center}
+button.btn[disabled]{opacity:.6}
+
+
+/* persons of interest: tap the faces */
+.fgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.fgrid .fc{grid-column:span 2}
+.fgrid .fc:nth-child(7){grid-column:2 / span 2}
+.fc{background:none;border:0;padding:0;cursor:pointer;text-align:center;font-family:var(--cinzel);font-size:11.5px;letter-spacing:.05em;color:var(--muted);line-height:1.25}
+.fc .fi{position:relative;aspect-ratio:3/4;border-radius:4px;overflow:hidden;border:1px solid var(--hair);margin-bottom:5px;transition:.2s}
+.fc img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;opacity:.5;transition:.2s}
+.fc.on .fi{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.fc.on img{opacity:1}
+.fc.on{color:var(--gold)}
+.fgrid.fresh .fc:not(.on) .fi{animation:pulse 2.2s ease-in-out infinite}
+.fgrid.fresh .fc:nth-child(3) .fi{animation-delay:.3s}.fgrid.fresh .fc:nth-child(4) .fi{animation-delay:.6s}.fgrid.fresh .fc:nth-child(5) .fi{animation-delay:.9s}.fgrid.fresh .fc:nth-child(6) .fi{animation-delay:1.2s}.fgrid.fresh .fc:nth-child(7) .fi{animation-delay:1.5s}.fgrid.fresh .fc:nth-child(8) .fi{animation-delay:1.8s}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(242,190,72,0)}50%{box-shadow:0 0 0 2px rgba(242,190,72,.55)}}
+.fc .lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#2a1e12,#0d0906 75%);color:var(--gold);font-size:20px}
+.fpanel{margin-top:14px;background:var(--box);border:1px solid var(--hair);border-left:2px solid var(--gold-line);border-radius:2px;padding:14px 16px;min-height:132px}
+.fpanel .pn{font-family:var(--cinzel);font-weight:600;color:var(--head);font-size:17px;letter-spacing:.04em}
+.fpanel .pr{font-size:14.5px;color:var(--gold);font-style:italic}
+.fpanel .pb{font-size:15.5px;color:var(--cream);line-height:1.45;margin-top:6px}
+.tap{font-family:var(--cinzel);font-size:10.5px;letter-spacing:.25em;color:var(--gold);text-align:center;margin:-6px 0 12px;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -115,41 +160,84 @@ h1{font-family:var(--cinzel);font-weight:600;color:var(--head);font-size:27px;li
     <img class="mock" src="/raindance/assets/web/mockup-front-back-600.webp" width="600" height="600" alt="Ali: Raindance paperback, front and back">
     <p class="eyebrow"><b>Ali: Raindance</b> · signed paperback</p>
     <h1>order by 31 December to get a signed copy</h1>
-    <p class="offer"><span class="price">₦10,000</span></p>
+    <p class="price">₦13,500</p>
+    <p class="incl">delivered to your door, anywhere in Nigeria</p>
     <p class="gift">plus a free gift from the story's world</p>
     <a class="btn" href="/raindance/checkout?item=signed">ORDER MY SIGNED COPY</a>
+    <p class="small">🔒&nbsp; secure payment with Paystack</p>
   </section>
 
-  <section class="story">
-    <p>Abuja, 2022: a masked man is kidnapping the families of politicians, and Ali, a broken ex-superhero, is hired to stop him. book one of A Tale of Gods and Men. out 1 January.</p>
+  <section class="sec story">
+    <p class="label">the story</p>
+    <h2 class="hook"><span>A masked terrorist.</span><span>A broken hero.</span><span>A nation on the brink.</span></h2>
+    <p>The Rainmaker has kidnapped the families of Nigeria's most powerful people and turned their deaths into national spectacle. The government can't find him. The police can't stop him. So they hire Ali.</p>
+    <p>A former soldier with extraordinary abilities, Ali can find almost anyone. The problem is that he can also feel what everyone around him feels, and after years of carrying other people's pain, he's done being a hero. He takes the job for one reason: the grandfather who raised him is dying, and the hospital wants money Ali doesn't have. That puts him on a collision course with the Rainmaker.</p>
+    <p class="g">Neither man knows it, but their collision is the latest move in the war for the soul of Nigeria, five hundred years in the making.</p>
   </section>
 
-  <section class="quotes">
+  <section class="sec cast">
+    <p class="label">persons of interest</p>
+    <p class="tap">tap a face to meet them</p>
+    <div class="fgrid fresh" id="fgrid"><button class="fc on" data-n="Ali" data-r="The Man Who Feels Everyone's Pain" data-b="A former soldier with extraordinary abilities. He can find almost anyone, and he feels what everyone around him feels."><div class="fi"><img src="/raindance/assets/web/portraits/sm/ali.jpg" loading="lazy" alt=""></div>Ali</button><button class="fc" data-n="The Rainmaker" data-r="The Revolutionary" data-b="Revolutionary or terrorist, depending on your view. He has kidnapped the families of Nigeria's most powerful people."><div class="fi"><img src="/raindance/assets/web/portraits/sm/rainmaker-hands.jpg" loading="lazy" alt=""></div>Rainmaker</button><button class="fc" data-n="Okoro" data-r="The Last Idealist" data-b="Ali's grandfather, a journalist who still believes the truth can move a country."><div class="fi"><img src="/raindance/assets/web/portraits/sm/okoro.jpg" loading="lazy" alt=""></div>Okoro</button><button class="fc" data-n="Abubakar" data-r="The General" data-b="Retired general, Senate President, presidential candidate. His daughter calls his fortune blood money."><div class="fi"><img src="/raindance/assets/web/portraits/sm/abubakar.jpg" loading="lazy" alt=""></div>Abubakar</button><button class="fc" data-n="Farida" data-r="The Defiant Daughter" data-b="The Senate President's daughter, taken in the Rainmaker's latest act."><div class="fi"><img src="/raindance/assets/web/portraits/sm/farida.jpg" loading="lazy" alt="" style="object-position:50% 20%"></div>Farida</button><button class="fc" data-n="Daniel" data-r="The Protégé" data-b="Fifteen, sweet-toothed and fiercely loyal. The Rainmaker saved him, and Daniel would do anything for him."><div class="fi"><img src="/raindance/assets/web/portraits/sm/daniel.jpg" loading="lazy" alt=""></div>Daniel</button><button class="fc" data-n="File 07" data-r="Sealed until the epilogue" data-b="Someone you meet only at the very end. Finish the book to open this file."><div class="fi"><div class="lock">🔒</div></div>Sealed</button><button class="fc" data-n="File 08" data-r="Sealed until the epilogue" data-b="Someone you meet only at the very end. Finish the book to open this file."><div class="fi"><div class="lock">🔒</div></div>Sealed</button></div>
+    <div class="fpanel" id="fpanel"><p class="pn">Ali</p><p class="pr">The Man Who Feels Everyone's Pain</p><p class="pb">A former soldier with extraordinary abilities. He can find almost anyone, and he feels what everyone around him feels.</p></div>
+  </section>
+
+  <section class="sec">
     <p class="label">what early readers said</p>
-    <div class="q"><p>“Just finished your book, I’m still in the position I took when I started it. This is raw, undiluted, intense.”</p><span>REJOICE FIEMOS</span></div>
-    <div class="q"><p>“The blend of Nigerian politics, thriller, crime, and superhero elements feels fresh and kind of unique.”</p><span>@READWITHLAMMIE</span></div>
-    <div class="q"><p>“I finished this book and immediately sat there staring at the wall for a few minutes… More people need to be talking about this.”</p><span>@WRITTENBYGODSWILL</span></div>
+    <div class="track" id="track">
+      <div class="q"><blockquote>“Just finished your book, I’m still in the position I took when I started it. This is raw, undiluted, intense. I was hooked from beginning to the end. It felt like I was watching the events play out from somewhere nearby, like I was a part of the happenings in the story. You captured everything we as Nigerians are facing now. It’s giving superhero comic plus historical fiction.”</blockquote><p class="by">Rejoice Fiemos<small>Beta reader</small></p></div>
+      <div class="q"><blockquote>“I finished this book and immediately sat there staring at the wall for a few minutes... that ending does something to you... Taking a superhero story and grounding it so deeply in the Nigerian experience... the corruption, the poverty, the mob justice, the power cuts, all of it... makes it feel so real and so urgent in a way that most genre fiction doesn’t even attempt... I have so many questions and zero patience.”</blockquote><p class="by">Godswill Ogabo Ogbanuko<small>@writtenbygodswill · Beta reader</small></p></div>
+      <div class="q"><blockquote>“The setting was vivid, and the situations felt realistic because they reflect many of the challenges we are currently facing in this country. At times, it almost felt as though you had predicted events that would later happen in reality.”</blockquote><p class="by">Haliyah<small>@_hhaliyah · Beta reader</small></p></div>
+      <div class="q"><blockquote>“I was glued from the beginning.”</blockquote><p class="by">@StanleyOkwoyo<small>Beta reader</small></p></div>
+      <div class="q"><blockquote>“I am reading your manuscript all the way from Cameroon... The scenarios in the book are so relatable... I am looking forward to book 2 like mad.”</blockquote><p class="by">Yusuf<small>Beta reader</small></p></div>
+      <div class="q"><blockquote>“They don’t feel like they’re just there to move the plot forward, they feel like people with their own motivations, flaws and personalities.”</blockquote><p class="by">Maxwell Lee<small>@leejuni0r · Beta reader</small></p></div>
+      <div class="q"><blockquote>“I can imagine a film series about it.”</blockquote><p class="by">Fadekemi W.A<small>@fade_writes · Beta reader</small></p></div>
+      <div class="q"><blockquote>“...more bite than a typical genre novel.”</blockquote><p class="by">Toyosi<small>@Queen_tee_____ · Beta reader</small></p></div>
+      <div class="q"><blockquote>“It was a wonderful read and an ambitious concept!!!”</blockquote><p class="by">Praise Abraham<small>@peculiarpraisebooks · Beta reader</small></p></div>
+    </div>
+    <div class="nav"><button id="prev" aria-label="Previous quote">←</button><span id="count">1 of 9</span><button id="next" aria-label="Next quote">→</button></div>
   </section>
 
-  <section class="answers">
-    <div class="a">
-      <h3>how much is delivery?</h3>
-      <p>₦3,500 in Lagos, and ₦5,500 anywhere else in Nigeria. you pay it with your order, so there's nothing to sort out later.</p>
-    </div>
-    <div class="a">
-      <h3>can i read some first?</h3>
-      <p>yes. <a href="/raindance/sample">read two free sample chapters</a>.</p>
-    </div>
-  </section>
-
-  <section class="close">
+  <section class="sec" style="text-align:center">
+    <p class="price" style="margin-top:0">₦13,500</p>
+    <p class="incl">signed, delivered, with a free gift</p>
     <a class="btn" href="/raindance/checkout?item=signed">ORDER MY SIGNED COPY</a>
     <p class="small">after 31 December, copies won't be signed.</p>
   </section>
 
+  <section class="sec">
+    <div class="a"><h3>is delivery really included?</h3><p>yes. ₦13,500 is the whole price, wherever you are in Nigeria. nothing extra at checkout.</p></div>
+    <div class="a"><h3>when will it arrive?</h3><p>we aim to get your copy to you within a week. now and then a delivery runs late, and if yours does, we'll keep you posted.</p></div>
+    <div class="a"><h3>how do i pay?</h3><p>securely through Paystack, on the next page.</p></div>
+  </section>
+
+  <section class="sec free">
+    <div id="ask">
+      <p class="label">not ready yet?</p>
+      <h2>read two chapters free</h2>
+      <p>one from Ali, one from the Rainmaker. tell me who to send them to, and they're yours right away.</p>
+      <form id="sample-form" name="raindance-sample" method="POST" action="/raindance/chapters?sent=1" data-netlify="true" netlify-honeypot="company">
+        <input type="hidden" name="form-name" value="raindance-sample">
+        <input type="hidden" name="source" id="f-source" value="order">
+        <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+        <label for="n">first name</label><input id="n" name="name" required autocomplete="given-name">
+        <label for="e">email</label><input id="e" name="email" type="email" required autocomplete="email">
+        <button class="btn btn-line" type="submit" id="f-go">GET THE TWO CHAPTERS</button>
+        <p class="err" id="f-err" role="alert"></p>
+        <p class="small" style="text-align:center">you'll also get a few short emails about the book. unsubscribe any time.</p>
+      </form>
+    </div>
+    <div class="ready" id="ready">
+      <p class="tick">✓</p>
+      <h2>your chapters are ready</h2>
+      <p>save the PDF now, and read it whenever you like.</p>
+      <a class="btn" id="save-pdf" href="/raindance/assets/files/ali-raindance-two-free-sample-chapters.pdf" download>SAVE THE PDF</a>
+      <!-- Turn on once MailerLite is upgraded and the sample-chapters email is built:
+      <p class="later">we've also emailed you the link, so you can find it later.</p> -->
+    </div>
+  </section>
+
 </main>
-
-
 
 <footer>
   <p>© 2026 Gilbert Bassey · Published by MoSA Publishing</p>
@@ -166,9 +254,49 @@ h1{font-family:var(--cinzel);font-weight:600;color:var(--head);font-size:27px;li
     // Step 1 of the funnel: they tapped an order button ("top" or "bottom" of the page).
     a.addEventListener("click", function () { track("OrderTap", { button: i === 0 ? "top" : "bottom" }); });
   });
-  var sample = document.querySelector('a[href^="/raindance/sample"]');
-  if (sample) sample.addEventListener("click", function () { track("SampleTap"); });
-  track("ViewContent", { value: 10000, currency: "NGN" });
+  track("ViewContent", { value: 13500, currency: "NGN" });
+
+  // Persons of interest: tap a face to read about them. The faces pulse until the first tap.
+  var fg = document.getElementById("fgrid"), fp = document.getElementById("fpanel"), tapped = false;
+  fg.querySelectorAll(".fc").forEach(function (b) {
+    b.addEventListener("click", function () {
+      fg.classList.remove("fresh");
+      fg.querySelectorAll(".fc").forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      fp.children[0].textContent = b.dataset.n; fp.children[1].textContent = b.dataset.r; fp.children[2].textContent = b.dataset.b;
+      if (!tapped) { tapped = true; track("CastTap", { person: b.dataset.n }); }
+    });
+  });
+
+  // Reader quotes carousel.
+  var qt = document.getElementById("track"), cards = qt.children, count = document.getElementById("count");
+  function idx() { return Math.round(qt.scrollLeft / (cards[0].offsetWidth + 12)); }
+  function go(d) { var i = Math.max(0, Math.min(cards.length - 1, idx() + d)); qt.scrollTo({ left: i * (cards[0].offsetWidth + 12), behavior: "smooth" }); }
+  document.getElementById("prev").onclick = function () { go(-1); };
+  document.getElementById("next").onclick = function () { go(1); };
+  qt.addEventListener("scroll", function () { var i = idx(); if (qt.scrollLeft + qt.clientWidth >= qt.scrollWidth - 4) i = cards.length - 1; count.textContent = (i + 1) + " of " + cards.length; });
+
+  // Two free chapters: save the sign-up (Netlify form "raindance-sample", same as /raindance/chapters), then show the PDF.
+  document.getElementById("f-source").value = "order" + (src ? "_" + src : "");
+  var form = document.getElementById("sample-form"), btn = document.getElementById("f-go"), err = document.getElementById("f-err");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    btn.disabled = true; btn.textContent = "ONE MOMENT…"; err.textContent = "";
+    fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(form)).toString() })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        track("Lead", { content_name: "sample chapters" });
+        document.getElementById("ask").style.display = "none";
+        document.getElementById("ready").classList.add("on");
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = "GET THE TWO CHAPTERS";
+        err.textContent = "That didn't go through. Please check your connection and try again.";
+      });
+  });
+  document.getElementById("save-pdf").addEventListener("click", function () { track("SampleSave"); });
 })();
 </script>
 </body>
