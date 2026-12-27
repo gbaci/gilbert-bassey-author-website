@@ -1,0 +1,10 @@
+/* Books page: a cover and its log line in each row. Adds to home.css. */
+.menu [aria-current]{text-decoration:underline;text-underline-offset:6px}
+.say .gold{margin-top:26px;min-height:60px;padding:0 34px;font-size:18px}
+.row .in{max-width:1080px;margin:0 auto;padding:76px 32px;display:grid;grid-template-columns:350px 1fr;gap:80px;align-items:center}
+.row.ali .in{padding-top:130px}
+.row.adm{background:#1a130d}
+.cov img{width:100%;box-shadow:0 20px 46px rgba(0,0,0,.6)}
+.say h2{font-size:42px;line-height:1.15}
+.say .log{font-size:28px;line-height:1.35;color:#efe4cf;max-width:480px;margin-top:14px;text-wrap:balance}
+@media (max-width:760px){.row .say{text-align:center}.say .log{font-size:21px;margin-top:8px}.row .in,.row.ali .in{grid-template-columns:1fr;gap:28px;padding:48px 24px}.row.ali .in{padding-top:118px}.cov img{width:210px;margin:0 auto}.say h2{font-size:30px}.say .gold{width:100%;padding:0 10px;font-size:17px}}

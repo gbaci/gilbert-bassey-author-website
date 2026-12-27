@@ -1,0 +1,53 @@
+/* A Decent Man book page: adds to home.css. Colours come from the book cover. */
+body{background:#0a1418;color:#d3dcdc}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:62px;padding:0 38px;border-radius:2px;background:#f2be48;color:#1a120c;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:19px;letter-spacing:.08em;text-align:center}
+.go:hover{background:#f8cd68}
+.tale{background:#efe6d4;color:#3c3226}
+.tale .wrap{display:grid;grid-template-columns:320px 1fr;gap:72px;align-items:center;max-width:1040px}
+.tale img{width:320px;box-shadow:0 18px 40px rgba(36,27,18,.35)}
+.tale h2{color:#241b12;font-size:34px;line-height:1.25}
+.tale p{font-size:20px;line-height:1.55;margin-top:16px;max-width:560px}
+.tale .link{color:#241b12;margin-top:14px;font-size:20px}
+.buy .wrap{max-width:1040px}
+.abroad a,.stores summary{display:flex;align-items:center;justify-content:space-between;min-height:68px;border-top:1px solid rgba(241,232,215,.22);color:#f1e8d7;font-size:20px;cursor:pointer;list-style:none}
+.abroad a:hover span,.stores summary:hover span{text-decoration:underline;text-underline-offset:4px}
+.stores{border-bottom:1px solid rgba(241,232,215,.22)}
+.stores summary::-webkit-details-marker{display:none}
+.stores[open] summary svg{transform:rotate(180deg)}
+.cities{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 28px;padding:14px 0 40px}
+.cities h3{font-size:18px}
+.cities ul{list-style:none;font-size:18px;line-height:1.4}
+.cities li{padding-top:7px}
+.new{position:relative;overflow:hidden;background:#0f0b08;color:#efe4cf}
+.new img{position:absolute;right:0;top:0;width:52%;height:100%;object-fit:cover;object-position:50% 24%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.new .wrap{position:relative;max-width:1040px;min-height:440px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.new h2{font-size:36px;line-height:1.2}
+.new p{font-size:21px;margin:10px 0 24px;max-width:420px}
+.new .gold{margin:0;min-height:58px;font-size:18px;padding:0 34px}
+.done{text-align:center;padding:40px 24px;font-size:18px}
+@media (max-width:760px){
+  .go{width:100%;padding:0 12px;font-size:17px}
+  .tale .wrap{grid-template-columns:1fr;gap:30px}
+  .tale img{width:210px;margin:0 auto}
+  .tale h2,.new h2{font-size:28px}
+  .tale p{font-size:18.5px}
+      .cities{grid-template-columns:1fr 1fr;gap:26px 20px;padding-bottom:32px}
+  .new img{position:relative;width:100%;height:330px;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}
+  .new .wrap{min-height:0;padding-top:12px}
+}
+.cities a,.done a{text-decoration:underline;text-underline-offset:4px}
+.drop{position:relative;height:clamp(620px,100svh,860px);overflow:hidden;text-align:center;background:#0a1418}
+.drop>img{position:absolute;left:50%;top:0;height:74%;width:auto;max-width:none;transform:translateX(-47%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+.drop::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,24,.7),rgba(10,20,24,0) 16%,rgba(10,20,24,0) 46%,rgba(10,20,24,.9) 66%,#0a1418 74%)}
+.drop .hero-words{z-index:2}
+.tale{background:#10242b;color:#d3dcdc}
+.tale h2{color:#f3e6c9}.tale .link{color:#f1e8d7}
+@media (max-width:760px){.drop{height:clamp(600px,100svh,800px)}.drop>img{height:66%}.drop::after{background:linear-gradient(180deg,rgba(10,20,24,.9),rgba(10,20,24,.5) 13%,rgba(10,20,24,0) 24%,rgba(10,20,24,0) 46%,rgba(10,20,24,.92) 62%,#0a1418 66%)}}
+.tale h2{font-size:32px}
+.buy .wrap{padding-top:84px;padding-bottom:84px}
+.pick{display:grid;grid-template-columns:1fr auto 270px;grid-template-areas:"n p b" "d p b";column-gap:40px;align-items:center;padding:28px 0;border-top:1px solid rgba(241,232,215,.22)}
+.pick h3{grid-area:n;align-self:end;font:400 30px/1.2 Spectral,Georgia,serif;color:#fff6e4}
+.pick p{grid-area:d;align-self:start;font-size:18px;margin-top:4px}
+.pick strong{grid-area:p;font-weight:400;font-size:34px;color:#fff6e4}
+.pick .go{grid-area:b;min-height:58px;padding:0 10px;font-size:16.5px;letter-spacing:.06em}
+@media (max-width:760px){.tale h2{font-size:25px}.buy .wrap{padding-top:36px;padding-bottom:48px}.pick{grid-template-columns:1fr auto;grid-template-areas:"n p" "d d" "b b";padding:24px 0}.pick h3{font-size:25px}.pick strong{font-size:27px}.pick .go{margin-top:16px}}

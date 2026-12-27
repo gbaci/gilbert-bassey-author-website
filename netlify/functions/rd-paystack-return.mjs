@@ -14,7 +14,7 @@ export const handler = async (event) => {
   // Paystack didn't answer, so we don't know yet. The buyer mustn't be told nothing was charged.
   if (!tx) return go("/raindance/order-complete?status=unconfirmed&ref=" + encodeURIComponent(reference));
   const order = await recordOrder(tx);
-  if (!order) return go("/raindance/order-complete?status=failed&ref=" + encodeURIComponent(reference));
+  if (!order) return go("/raindance/order-complete?status=failed&item=" + encodeURIComponent(tx.metadata?.item || "") + "&ref=" + encodeURIComponent(reference));
   const { item } = order;
 
   const value = tx.amount / 100;

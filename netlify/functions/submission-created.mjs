@@ -24,6 +24,7 @@ const ML_API = "https://connect.mailerlite.com/api";
 const ML_GROUPS = {
   "raindance-signed-copy": "207636803953362328",          // MailerLite group "rd signed-copy ad"
   "raindance-sample": "207831589184341304",               // /raindance/chapters → "rd sample chapters" (3 welcome emails, the PDF)
+  "adm-chapters": "208029673338177413",                   // /read-a-decent-man → "adm: free chapters" (the link back to the chapters)
 };
 
 async function addToMailerLite(payload) {

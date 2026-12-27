@@ -11,6 +11,8 @@
 //   DELIVERIES_HOOK_URL   the Raindance Deliveries script (already set)
 //   MAILERLITE_API_KEY    a MailerLite token for the site
 //   META_CAPI_TOKEN       Meta Conversions API token for pixel 1912184123065613 (Events Manager → Settings)
+//   ADM_EBOOK_PDF, ADM_EBOOK_EPUB   private links to the A Decent Man ebook files (see adm-ebook.mjs).
+//                         Until both are set, that ebook can't be bought.
 //   META_TEST_CODE        optional: Meta "Test events" code while checking; remove it afterwards
 // See wip/RAINDANCE-PAYSTACK-PLAN.md.
 
@@ -24,6 +26,8 @@ const ML_PATRONS = "202839595744757187";  // ali: raindance founding patrons (pa
 const ML_EBOOK = "202850623440290905";    // ali: raindance ebook buyers (download email from 1 January)
 // Signed-copy checkouts that reached Paystack. Removed again on payment, so anyone still in it an hour
 // later hasn't paid: the MailerLite automation "raindance unfinished order" emails them once.
+const ML_ADM_PAPERBACK = "208029671962445306"; // adm: paperback buyers
+const ML_ADM_EBOOK = "208029672659748686";     // adm: ebook buyers (download email)
 const ML_CHECKOUT = "207820957426910242"; // raindance checkout started (unpaid)
 
 // Prices in naira. `physical` products need a Nigerian delivery address; `maxQty` 1 means no quantity box.
@@ -48,6 +52,10 @@ export const PRODUCTS = {
   // From 27 Dec 2026: a tick box at checkout adds one signed A Decent Man for ₦7,500 (₦12,000 in bookstores), same parcel.
   signed: { name: "Ali: Raindance (Signed Paperback, Sales Ad)", price: 13500, oldPrice: 10000, freeDelivery: true, physical: true, maxQty: 10,
     admAddon: 7500, group: ML_BUYERS },
+  // A Decent Man, sold from /a-decent-man (27 Dec 2026). `book: "adm"` keeps these orders out of the Raindance
+  // lists and tells Meta which book was sold. Keep in step with checkout.html and a-decent-man.html.
+  adm: { name: "A Decent Man (Signed Paperback)", book: "adm", price: 13500, freeDelivery: true, physical: true, maxQty: 10, group: ML_ADM_PAPERBACK },
+  adm_ebook: { name: "A Decent Man (Ebook)", book: "adm", price: 5000, physical: false, noPhone: true, maxQty: 1, group: ML_ADM_EBOOK, needs: ["ADM_EBOOK_PDF", "ADM_EBOOK_EPUB"] },
 };
 
 export const TEE_SIZES = ["S", "M", "L", "XL", "XXL"];
@@ -127,7 +135,7 @@ export function orderTotal(item, qty, x, delivery = 0, unit = PRODUCTS[item].pri
 
 export function available(key) {
   const p = PRODUCTS[key];
-  return !!p && (!p.until || Date.now() < Date.parse(p.until));
+  return !!p && (!p.until || Date.now() < Date.parse(p.until)) && (p.needs || []).every((name) => process.env[name]);
 }
 
 function secretKey() {
@@ -166,6 +174,12 @@ export async function recordCheckoutStart(meta, reference, amount) {
   const jobs = [forwardToSheet(payload)];
   if (meta.item === "signed") jobs.push(addToGroup(meta.email, meta.name, ML_CHECKOUT));
   await Promise.race([Promise.all(jobs), new Promise((r) => setTimeout(r, 3000))]);
+}
+
+/** True when a verified payment really bought the A Decent Man ebook, so its files can be handed over. */
+export function boughtAdmEbook(tx) {
+  return !!tx && tx.status === "success" && tx.currency === "NGN" && tx.metadata?.item === "adm_ebook" &&
+    tx.amount === PRODUCTS.adm_ebook.price * 100;
 }
 
 /** Ask Paystack directly what happened to a payment. */
@@ -223,8 +237,10 @@ export async function recordOrder(tx) {
         address: m.patron_address, delivery_phone: data.phone, copies_sponsored: 25,
       },
     }),
-    addToMailerLite(email, data.name, m.item, [product.group, product.extraGroup].filter(Boolean)),
-    removeFromGroup(email, ML_CHECKOUT),
+    // rd_format and the "checkout started" group belong to Raindance, so an A Decent Man order leaves them alone.
+    product.book === "adm" ? addToGroup(email, data.name, product.group)
+      : addToMailerLite(email, data.name, m.item, [product.group, product.extraGroup].filter(Boolean)),
+    product.book === "adm" || removeFromGroup(email, ML_CHECKOUT),
     sendMetaPurchase(tx, m, email, total),
   ]);
   return { item: m.item, saved: saved && patronSaved };
@@ -259,7 +275,7 @@ async function sendMetaPurchase(tx, m, email, total) {
       event_name: "Purchase", event_time: Math.floor(paid / 1000), event_id: "purchase-" + tx.reference,
       action_source: "website", event_source_url: "https://gilbertbassey.com/raindance/order-complete",
       user_data,
-      custom_data: { currency: "NGN", value: total, content_ids: ["ali-raindance"], content_name: m.item, order_id: tx.reference },
+      custom_data: { currency: "NGN", value: total, content_ids: [PRODUCTS[m.item].book === "adm" ? "a-decent-man" : "ali-raindance"], content_name: m.item, order_id: tx.reference },
     }],
   };
   if (testCode) body.test_event_code = testCode;

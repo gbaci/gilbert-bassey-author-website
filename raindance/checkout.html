@@ -291,7 +291,10 @@
     offer: { name: "Signed paperback", label: "Signed paperback", price: 6500, was: 10000, img: A + "p-paperback.webp", physical: true, qty: true, extras: true, lead: "Signed, with a gift from the story's world. ₦6,500 instead of ₦10,000.", until: "2026-12-25T00:00:00+01:00", ended: ["This offer has ended", "The ₦6,500 price ended on Thursday 24 December at 11:59 pm. You can still get a signed copy on the <a href=\"/raindance#editions\">book page</a>."] },
     // The signed-paperback Meta ads (25 Dec 2026), linked from /raindance/order. No extras, everything on one screen.
     // From 26 Dec 2026: ₦13,500 per copy with delivery included anywhere in Nigeria (keep in step with raindance-shop.mjs).
-    signed: { name: "Signed paperback", label: "Ali: Raindance (signed paperback)", price: 13500, img: A + "p-paperback.webp", physical: true, qty: true, oneStep: true, freeDelivery: true, lead: "Signed by me, delivered anywhere in Nigeria, with a free gift from the story's world.", admAddon: 7500, ended: ["Signed copies have ended", "Copies ordered after 31 December aren't signed. You can still get the book on the <a href=\"/raindance#editions\">book page</a>."] }
+    signed: { name: "Signed paperback", label: "Ali: Raindance (signed paperback)", price: 13500, img: A + "p-paperback.webp", physical: true, qty: true, oneStep: true, freeDelivery: true, lead: "Signed by me, delivered anywhere in Nigeria, with a free gift from the story's world.", admAddon: 7500, ended: ["Signed copies have ended", "Copies ordered after 31 December aren't signed. You can still get the book on the <a href=\"/raindance#editions\">book page</a>."] },
+    // A Decent Man, from /a-decent-man (27 Dec 2026). `adm` swaps this page's Raindance header and links for that book's.
+    adm: { name: "Signed paperback", label: "A Decent Man (signed paperback)", price: 13500, img: A + "adm-cover.jpg", physical: true, qty: true, oneStep: true, freeDelivery: true, adm: true, lead: "Signed by me and delivered anywhere in Nigeria." },
+    adm_ebook: { name: "Ebook", label: "A Decent Man (ebook)", price: 5000, img: A + "adm-cover.jpg", noPhone: true, oneStep: true, adm: true, lead: "Read it on your phone, tablet, or Kindle. Download it as soon as you pay." }
   };
   var EDITIONS = ["ebook", "paperback", "hardcover"];
   // Delivery, one fee per order. Keep in step with netlify/lib/raindance-shop.mjs, which is what Paystack charges.
@@ -318,6 +321,15 @@
   if (!it || (it.until && Date.now() >= Date.parse(it.until))) {
     if (it && it.ended) { var nb = $("ck-none"); nb.querySelector("h1").textContent = it.ended[0]; nb.querySelector("p").innerHTML = it.ended[1]; }
     $("ck-none").hidden = false; return; }
+
+  if (it.adm) {
+    document.title = "Your order | A Decent Man";
+    document.querySelector(".d-series").outerHTML = '<a href="/a-decent-man" style="font:600 22px Cinzel,Georgia,serif;color:var(--head)">A Decent Man</a>';
+    document.querySelector('.s-footer a[href="/raindance"]').href = "/a-decent-man";
+    document.querySelector('.s-footer a[href="/raindance/free"]').remove();
+    $("c-pay").classList.add("btn-gold"); $("c-pay").style.cssText = "background:var(--gold);color:#1a120c";
+    if (!it.physical) $("c-email-hint").textContent = "Your ebook and receipt come here.";
+  }
 
   var isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var state = { key: key, qty: 1, tees: {}, posters: [], cards: false, adm: false, bundleTee: "", open: {}, view: null };
@@ -637,7 +649,7 @@
 
   // Funnel steps (25 Dec 2026), each with the ad's src tag, for Meta, TikTok, and Google Analytics.
   var SRC = (new URLSearchParams(location.search).get("src") || "direct").replace(/[^\w.-]/g, "").slice(0, 40);
-  function step(name, extra) { if (window.RD) RD.track(name, Object.assign({ content_name: key, src: SRC }, extra)); }
+  function step(name, extra) { if (window.RD) RD.track(name, Object.assign({ content_name: key, src: SRC }, it.adm ? { content_id: "a-decent-man" } : {}, extra)); }
   var formStarted = false;
   form.addEventListener("input", function () { if (!formStarted) { formStarted = true; step("CheckoutFormStart"); } });
   $("c-state").addEventListener("change", function () {

@@ -78,6 +78,8 @@
             <a class="btn btn-gold" href="/raindance/checkout?item=patron">BECOME A FOUNDING PATRON, ₦250,000</a>
         </div>
         <div class="btn-stack" id="o-read">
+            <a class="btn btn-gold" id="o-pdf" hidden>DOWNLOAD THE PDF</a>
+            <a class="ck-textlink" id="o-epub" hidden>Prefer EPUB? Download it here</a>
             <a class="btn btn-gold" id="o-btn" href="/raindance/sample">READ TWO FREE CHAPTERS</a>
         </div>
     </div>
@@ -97,18 +99,30 @@
 (function () {
   var q = new URLSearchParams(location.search);
   var item = q.get("item"), ref = q.get("ref");
+  // A Decent Man orders share this page with Ali: Raindance.
+  var adm = item === "adm" || item === "adm_ebook";
+  if (adm) {
+    document.title = "Thank you | A Decent Man";
+    document.querySelector(".d-series").outerHTML = '<a href="/a-decent-man" style="font:600 22px Cinzel,Georgia,serif;color:var(--head)">A Decent Man</a>';
+    document.querySelector(".eyebrow").textContent = "A DECENT MAN";
+    var foot = document.querySelector('.s-footer a[href="/raindance"]'); foot.href = "/a-decent-man";
+    document.querySelector('.s-footer a[href="/raindance/free"]').remove();
+    document.getElementById("o-btn").textContent = "READ TWO FREE CHAPTERS OF MY NEW NOVEL";
+  }
   if (q.get("status") === "unconfirmed") {
     document.getElementById("o-title").textContent = "We're still confirming your payment";
     document.getElementById("o-lead").innerHTML = 'Please don\'t pay again. If you have a receipt from Paystack, your order is safe and we\'ll process it. If you have any doubt, email <a href="mailto:gilbert@gilbertbassey.com">gilbert@gilbertbassey.com</a> with the reference below.';
     document.getElementById("o-btn").hidden = true;
   } else if (q.get("status") === "failed") {
     document.getElementById("o-title").textContent = "The payment didn't go through";
-    document.getElementById("o-lead").innerHTML = 'Nothing was charged, or it couldn\'t be confirmed. Please <a href="/raindance#editions">try again</a>, or email <a href="mailto:gilbert@gilbertbassey.com">gilbert@gilbertbassey.com</a> if money left your account.';
+    document.getElementById("o-lead").innerHTML = 'Nothing was charged, or it couldn\'t be confirmed. Please <a href="' + (adm ? "/a-decent-man#get" : "/raindance#editions") + '">try again</a>, or email <a href="mailto:gilbert@gilbertbassey.com">gilbert@gilbertbassey.com</a> if money left your account.';
     document.getElementById("o-btn").hidden = true;
   } else {
     // Preorders start shipping before release day; orders from 1 January ship once payment is confirmed.
     var ships = RD.after ? "ships now that your payment is confirmed." : "is a preorder, and preorders start shipping before 1 January.";
     var lines = {
+      adm: "We're getting your signed copy ready, and your delivery is paid.",
+      adm_ebook: "Your ebook is ready. Download it here, and we'll email it to you too.",
       ebook: "Your ebook arrives by email on 1 January, release day.",
       paperback: "Your paperback " + ships + " Your delivery is paid.",
       hardcover: "Your hardcover " + ships + " Your delivery is paid.",
@@ -121,6 +135,15 @@
       ? (RD.after ? " Your extras ship now that your payment is confirmed." : " Your extras start shipping before 1 January.") + " Their delivery is paid."
       : " Your extras travel with it.") : "";
     if (lines[item]) document.getElementById("o-lead").textContent = lines[item] + extras + " A confirmation from Paystack is in your email.";
+    if (item === "adm_ebook" && ref) {
+      ["pdf", "epub"].forEach(function (f) {
+        var a = document.getElementById("o-" + f);
+        a.href = "/.netlify/functions/adm-ebook?f=" + f + "&ref=" + encodeURIComponent(ref);
+        a.hidden = false;
+      });
+      document.getElementById("o-btn").className = "ck-textlink";
+      document.getElementById("o-btn").textContent = "Read two free chapters of my new novel, Ali: Raindance";
+    }
     if (item === "bundle") {
       document.getElementById("o-patron").hidden = false;
       var read = document.getElementById("o-btn");
@@ -132,7 +155,7 @@
     // one sale was counted twice when the page was opened again later).
     var seenKey = "rd-purchase-" + ref, seen = false;
     try { seen = !!localStorage.getItem(seenKey); localStorage.setItem(seenKey, "1"); } catch (e) {}
-    if (ref && lines[item] && !seen) RD.track("Purchase", { content_name: item, value: Number(q.get("value")) || 0, currency: "NGN" }, "purchase-" + ref);
+    if (ref && lines[item] && !seen) RD.track("Purchase", { content_id: adm ? "a-decent-man" : "ali-raindance", content_name: item, value: Number(q.get("value")) || 0, currency: "NGN" }, "purchase-" + ref);
   }
   if (ref) document.getElementById("o-ref").textContent = "Reference: " + ref;
 })();
