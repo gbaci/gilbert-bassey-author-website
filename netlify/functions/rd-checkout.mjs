@@ -17,6 +17,11 @@ function returnSite(event) {
   return "https://gilbertbassey.com";
 }
 
+function cookie(event, name) {
+  const m = String(event.headers?.cookie || "").match(new RegExp("(?:^|;\\s*)" + name + "=([^;]*)"));
+  return m ? decodeURIComponent(m[1]) : "";
+}
+
 export const handler = async (event) => {
   // The checkout page asks this to know whether to show its test-mode banner.
   if (event.httpMethod === "GET") return reply(200, { testMode: (process.env.PAYSTACK_SECRET_KEY || "").startsWith("sk_test_") });
@@ -50,6 +55,12 @@ export const handler = async (event) => {
     adm: extras.adm ? "1" : "",  // A Decent Man add-on, signed products only
     delivery: "",  // filled in below once the state is checked
     src: clean(f.src, 40).replace(/[^\w.-]/g, ""),  // which ad brought the order, e.g. ig, fb, wa
+    // For Meta's Conversions API (sent only once Paystack confirms payment): the buyer's Meta browser
+    // cookies, address, and browser, so Meta can match the sale to the ad they clicked.
+    fbp: clean(cookie(event, "_fbp"), 100),
+    fbc: clean(cookie(event, "_fbc"), 300),
+    ip: clean(event.headers?.["x-nf-client-connection-ip"] || event.headers?.["client-ip"] || "", 60),
+    ua: clean(event.headers?.["user-agent"], 300),
   };
   if (item === "patron") {
     const self = f.distribution === "Patron distributes";

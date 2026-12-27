@@ -10,7 +10,11 @@
 //   PAYSTACK_SECRET_KEY   test key (sk_test_…) while testing, live key (sk_live_…) at launch
 //   DELIVERIES_HOOK_URL   the Raindance Deliveries script (already set)
 //   MAILERLITE_API_KEY    a MailerLite token for the site
+//   META_CAPI_TOKEN       Meta Conversions API token for pixel 1912184123065613 (Events Manager → Settings)
+//   META_TEST_CODE        optional: Meta "Test events" code while checking; remove it afterwards
 // See wip/RAINDANCE-PAYSTACK-PLAN.md.
+
+import { createHash } from "node:crypto";
 
 const PAYSTACK_API = "https://api.paystack.co";
 const ML_API = "https://connect.mailerlite.com/api";
@@ -221,8 +225,54 @@ export async function recordOrder(tx) {
     }),
     addToMailerLite(email, data.name, m.item, [product.group, product.extraGroup].filter(Boolean)),
     removeFromGroup(email, ML_CHECKOUT),
+    sendMetaPurchase(tx, m, email, total),
   ]);
   return { item: m.item, saved: saved && patronSaved };
+}
+
+// Meta Conversions API (27 Dec 2026): tell Meta about a sale only once Paystack has confirmed the money.
+// The event id is the Paystack reference, the same one the thank-you page sends, so Meta counts each
+// sale once however many times it hears about it (this runs from both the return and the webhook).
+// Without META_CAPI_TOKEN it does nothing. It never stops an order being recorded.
+const META_PIXEL = "1912184123065613";
+const sha = (v) => (v ? createHash("sha256").update(v).digest("hex") : undefined);
+function metaPhone(p) {
+  let d = String(p || "").replace(/\D/g, "");
+  if (d.startsWith("0") && d.length === 11) d = "234" + d.slice(1);
+  return d.length >= 10 ? d : "";
+}
+const lowerNoSpace = (v) => String(v || "").toLowerCase().replace(/[^a-z]/g, "");
+async function sendMetaPurchase(tx, m, email, total) {
+  const token = process.env.META_CAPI_TOKEN, testCode = process.env.META_TEST_CODE;
+  if (!token || (tx.domain === "test" && !testCode)) return true;
+  const [first, ...rest] = String(m.name || "").trim().split(/\s+/);
+  const user_data = {
+    em: [sha(email)].filter(Boolean), ph: [sha(metaPhone(m.phone))].filter(Boolean),
+    fn: [sha(lowerNoSpace(first))].filter(Boolean), ln: [sha(lowerNoSpace(rest.join("")))].filter(Boolean),
+    ct: [sha(lowerNoSpace(m.city))].filter(Boolean), st: [sha(lowerNoSpace(m.state))].filter(Boolean), country: [sha("ng")],
+    client_ip_address: m.ip || undefined, client_user_agent: m.ua || undefined,
+    fbp: m.fbp || undefined, fbc: m.fbc || undefined,
+  };
+  const paid = Date.parse(tx.paid_at || "") || Date.now();
+  const body = {
+    data: [{
+      event_name: "Purchase", event_time: Math.floor(paid / 1000), event_id: "purchase-" + tx.reference,
+      action_source: "website", event_source_url: "https://gilbertbassey.com/raindance/order-complete",
+      user_data,
+      custom_data: { currency: "NGN", value: total, content_ids: ["ali-raindance"], content_name: m.item, order_id: tx.reference },
+    }],
+  };
+  if (testCode) body.test_event_code = testCode;
+  try {
+    const res = await fetch(`https://graph.facebook.com/${process.env.META_GRAPH_VERSION || "v24.0"}/${META_PIXEL}/events?access_token=${encodeURIComponent(token)}`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+    });
+    if (!res.ok) console.error(`sale ${tx.reference}: Meta Conversions API replied ${res.status} ${(await res.text()).slice(0, 300)}`);
+    return true;
+  } catch (e) {
+    console.error(`sale ${tx.reference}: Meta Conversions API failed`, e.message);
+    return true;
+  }
 }
 
 // One line for the Sales sheet's Product column, so whoever packs the order sees everything in it.
