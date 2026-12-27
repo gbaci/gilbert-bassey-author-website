@@ -1,0 +1,138 @@
+/* Homepage only (Ali: Raindance look, Dec 2026). Every other page uses styles.css. */
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:#0f0b08;color:#d8cdb9;font-family:Spectral,Georgia,serif;font-size:18px;line-height:1.6;overflow-x:hidden}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:600;color:#f1e8d7;text-wrap:balance}
+p{text-wrap:pretty}
+:focus-visible{outline:2px solid #f2be48;outline-offset:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:72px 32px}
+.link{display:inline-block;padding:10px 0;color:#f1e8d7;text-decoration:underline;text-underline-offset:4px}
+.link:hover{text-decoration-thickness:2px}
+
+/* Header */
+.top{position:absolute;z-index:3;left:0;right:0;top:0;padding:24px 40px;display:flex;justify-content:space-between;align-items:center;color:#f1e8d7}
+.brand{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:21px;letter-spacing:.04em;white-space:nowrap;padding:8px 0}
+.menu{display:flex;gap:24px;list-style:none;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.menu a{display:block;padding:12px 0;white-space:nowrap}
+.menu a:hover{text-decoration:underline;text-underline-offset:5px}
+
+/* Opening frame. --h drives the height and the art, so the faces and the words keep their places. */
+.hero{--h:860px;--h:clamp(600px,100svh,860px);position:relative;height:var(--h);overflow:hidden;text-align:center;color:#f1e8d7;background:#0f0b08}
+.hero-glow{position:absolute;inset:-40px;background:url("../images/home/senate-blur.webp") 50% 30%/cover;filter:blur(34px) brightness(.5)}
+.hero-art{position:absolute;left:50%;top:calc(var(--h)*-.27);width:var(--h);max-width:none;height:auto;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent);mask-image:linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent)}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,11,8,.8),rgba(15,11,8,.2) 10%,rgba(15,11,8,0) 20%,rgba(15,11,8,0) 54%,rgba(15,11,8,.86) 66%,#0f0b08 95%)}
+.hero-words{position:absolute;left:0;right:0;bottom:44px;padding:0 32px;display:flex;flex-direction:column;align-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Reviews */
+.reviews{width:100%;max-width:940px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;padding:0 10px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.track blockquote{font-style:italic;font-size:42px;line-height:1.2;max-width:900px;color:#fff6e4;text-wrap:balance}
+.track figcaption{font-size:18px;margin-top:10px;color:#efe4cf}
+.steps{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+.steps[hidden]{display:none}
+.steps button{width:44px;height:44px;padding:12px;border:0;background:none;color:#f1e8d7;cursor:pointer}
+.steps svg{display:block}
+.dots{display:flex;gap:9px}
+.dots span{width:7px;height:7px;border-radius:50%;background:#f1e8d7;opacity:.35}
+.dots .on{opacity:1}
+.gold{display:inline-flex;align-items:center;justify-content:center;min-height:66px;padding:0 46px;margin-top:12px;border-radius:2px;background:#f2be48;color:#1a120c;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:20px;letter-spacing:.1em}
+.gold:hover{background:#f8cd68}
+
+/* The story, with the announcement video */
+.story{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:center}
+.story h2{font-size:34px;line-height:1.3}
+.story h2 span{display:block}
+.story p{margin-top:18px}
+.film{position:relative;aspect-ratio:16/9;background:#000}
+.film video{width:100%;height:100%}
+.film button{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:rgba(15,11,8,.78);cursor:pointer;padding-left:8px}
+.film button[hidden]{display:none}
+.film svg{display:block;margin:auto}
+
+/* Ali and the Rainmaker */
+.faces{display:grid;grid-template-columns:1fr 1fr}
+.faces a{position:relative;min-height:clamp(640px,42vw,900px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:40px;color:#efe4cf;overflow:hidden}
+.faces img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 43%}
+.faces .rm img{object-position:50% 4%}
+.faces a::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,rgba(15,11,8,0) 45%,rgba(15,11,8,.95))}
+.faces h2,.faces p,.faces .link{position:relative;z-index:2}
+.faces h2{font-size:34px;line-height:1.3}
+
+/* Gilbert */
+.me{background:#efe6d4;color:#3c3226}
+.me .wrap{display:grid;grid-template-columns:300px 1fr;gap:64px;align-items:center;max-width:980px}
+.me img{width:300px;height:360px;object-fit:cover;object-position:50% 20%}
+.me h2{font-size:42px;line-height:1.15;color:#241b12}
+.me p{font-size:23px;line-height:1.5;margin-top:14px;max-width:480px}
+.me .link{color:#241b12;margin-top:8px}
+.me :focus-visible{outline-color:#241b12}
+
+/* A Decent Man */
+.other{background:#0c171c;color:#d3dcdc}
+.other .wrap{max-width:980px}
+.other h2{font-size:26px;padding-bottom:18px;border-bottom:1px solid rgba(241,232,215,.22)}
+.other-book{display:grid;grid-template-columns:220px 1fr;gap:48px;align-items:center;margin-top:36px}
+.other h3{font-size:36px;line-height:1.2}
+.other p{font-size:21px;line-height:1.5;margin-top:10px;max-width:460px}
+.other .link{margin-top:8px}
+
+/* Sign-up. The MailerLite markup must stay as it is in index.html; only its look is set here. */
+.ml-form-embedContainer{max-width:720px;margin:0 auto;padding:72px 32px;text-align:center}
+.ml-form-embedBody h3{font-size:24px;line-height:1.4}
+.ml-form-embedBody p{margin:8px auto 24px;max-width:460px}
+.ml-form-horizontalRow,.ml-input-horizontal{display:flex;gap:12px;justify-content:center}
+.ml-input-horizontal input{width:200px;height:48px;padding:0 14px;border:1px solid #5a4e40;border-radius:4px;background:#1d160f;color:#efe4cf;font:17px Spectral,Georgia,serif}
+.ml-input-horizontal input::placeholder{color:#b9ad97;opacity:1}
+.ml-button-horizontal button{height:48px;padding:0 30px;border:1px solid #d8cdb9;border-radius:4px;background:transparent;color:#f1e8d7;font:17px Spectral,Georgia,serif;cursor:pointer}
+.ml-button-horizontal button:hover{background:#f1e8d7;color:#1a120c}
+.ml-form-successContent h4{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:24px;color:#f1e8d7}
+footer{border-top:1px solid rgba(239,228,207,.14);padding:36px 20px;text-align:center;font-size:15px;color:#b9ad97}
+
+/* Short laptop windows */
+@media (min-width:761px) and (max-height:720px){
+  .hero-words{bottom:28px}
+  .track blockquote{font-size:34px}
+  .track figcaption{margin-top:6px}
+  .steps{margin-top:2px}
+  .gold{min-height:56px;margin-top:6px}
+}
+@media (max-width:980px) and (min-width:761px){
+  .track blockquote{font-size:34px}
+  .story{gap:36px}
+}
+@media (max-width:760px){
+  .wrap{padding:48px 24px}
+  .top{flex-direction:column;padding:12px 16px}
+  .menu{gap:18px;font-size:13px}
+  .hero{--h:800px;--h:clamp(600px,100svh,800px)}
+  .hero-glow{display:none}
+  .hero-art{top:calc(var(--h)*-.046);width:max(100vw,calc(var(--h)*.657));-webkit-mask-image:none;mask-image:none}
+  .hero-shade{background:linear-gradient(180deg,rgba(15,11,8,.92),rgba(15,11,8,.7) 12%,rgba(15,11,8,0) 25%,rgba(15,11,8,0) 47%,rgba(15,11,8,.86) 63%,#0f0b08 84%)}
+  .hero-words{bottom:26px;padding:0 24px}
+  .track figure{padding:0 2px}
+  .track blockquote{font-size:27px}
+  .track figcaption{font-size:16.5px}
+  .steps{margin-top:2px}
+  .gold{width:100%;margin-top:8px;padding:0 10px;font-size:17px}
+  .story{grid-template-columns:1fr;gap:28px}
+  .story h2,.faces h2{font-size:27px}
+  .faces{grid-template-columns:1fr}
+  .faces a{min-height:max(480px,92vw);padding:26px 24px}
+  .me .wrap{grid-template-columns:1fr;gap:26px}
+  .me img{width:100%;height:auto;aspect-ratio:1}
+  .me h2{font-size:32px}
+  .me p{font-size:20px}
+  .other h2{font-size:22px}
+  .other-book{grid-template-columns:130px 1fr;gap:22px;align-items:start;margin-top:28px}
+  .other h3{font-size:25px}
+  .other p{font-size:18px}
+  .ml-form-embedContainer{padding:48px 24px}
+  .ml-form-horizontalRow,.ml-input-horizontal{flex-direction:column;width:100%}
+  .ml-input-horizontal input,.ml-button-horizontal,.ml-button-horizontal button{width:100%}
+}
+@media (max-width:360px){.menu{gap:13px;font-size:12px}.track blockquote{font-size:24px}}
