@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/raindance/release.css?v=20261123a">
-    <script src="/raindance/release.js?v=20261225a"></script>
+    <script src="/raindance/release.js?v=20261227a"></script>
 
     <!-- Meta Pixel Code -->
     <script>
@@ -127,10 +127,12 @@
       read.className = "ck-textlink";
       read.textContent = "Read two free chapters";
     }
-    // Count each purchase once: not on a refresh, and not if someone just opens this address.
+    // Count each purchase once: not on a refresh, not in a second tab, and not if someone just opens this address.
+    // The Paystack reference is also sent as the event id, so Meta and TikTok drop any repeat (27 Dec 2026:
+    // one sale was counted twice when the page was opened again later).
     var seenKey = "rd-purchase-" + ref, seen = false;
-    try { seen = !!sessionStorage.getItem(seenKey); sessionStorage.setItem(seenKey, "1"); } catch (e) {}
-    if (ref && lines[item] && !seen) RD.track("Purchase", { content_name: item, value: Number(q.get("value")) || 0, currency: "NGN" });
+    try { seen = !!localStorage.getItem(seenKey); localStorage.setItem(seenKey, "1"); } catch (e) {}
+    if (ref && lines[item] && !seen) RD.track("Purchase", { content_name: item, value: Number(q.get("value")) || 0, currency: "NGN" }, "purchase-" + ref);
   }
   if (ref) document.getElementById("o-ref").textContent = "Reference: " + ref;
 })();
