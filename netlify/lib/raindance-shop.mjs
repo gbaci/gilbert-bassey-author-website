@@ -41,8 +41,9 @@ export const PRODUCTS = {
   // To close it, add until: "<date>" here AND in checkout.html.
   // From 26 Dec 2026: ₦13,500 per copy, delivery included anywhere in Nigeria (was ₦10,000 + delivery).
   // `oldPrice` lets an order started at the old price, and paid after the change, still be recorded.
+  // From 27 Dec 2026: a tick box at checkout adds one signed A Decent Man for ₦7,500 (₦12,000 in bookstores), same parcel.
   signed: { name: "Ali: Raindance (Signed Paperback, Sales Ad)", price: 13500, oldPrice: 10000, freeDelivery: true, physical: true, maxQty: 10,
-    group: ML_BUYERS },
+    admAddon: 7500, group: ML_BUYERS },
 };
 
 export const TEE_SIZES = ["S", "M", "L", "XL", "XXL"];
@@ -85,12 +86,16 @@ export function teeSummary(x) {
 
 /** The extras in an order, cleaned: only real tees and posters, posters once each, and only on products that allow them. */
 export function cleanExtras(item, f) {
-  if (!PRODUCTS[item]?.extras) return { tees: [], posters: [], cards: false };
+  // A Decent Man add-on (one signed copy): only on products with an `admAddon` price. It ships in the
+  // same parcel, so it doesn't count as an extra for delivery (see hasExtras).
+  const adm = !!PRODUCTS[item]?.admAddon && (f.adm === true || f.adm === "1");
+  if (!PRODUCTS[item]?.extras) return { tees: [], posters: [], cards: false, adm };
   const asked = Array.isArray(f.posters) ? f.posters : String(f.posters || "").split(",");
   return {
     tees: cleanTees(f.tees),
     posters: Object.keys(POSTERS).filter((id) => asked.includes(id)),
     cards: f.cards === true || f.cards === "1",
+    adm,
   };
 }
 
@@ -112,7 +117,8 @@ export const deliveryFee = (state, item, x) => (PRODUCTS[item]?.freeDelivery && 
  *  `delivery` is the delivery fee in naira (0 when nothing ships, and for orders started before delivery was charged). */
 export function orderTotal(item, qty, x, delivery = 0, unit = PRODUCTS[item].price) {
   const p = PRODUCTS[item];
-  return delivery + unit * qty + teeCount(x) * (p.teePrice || TEE_PRICE) + x.posters.length * (p.posterPrice || POSTER_PRICE) + (x.cards ? CARDS_PRICE : 0);
+  return delivery + unit * qty + teeCount(x) * (p.teePrice || TEE_PRICE) + x.posters.length * (p.posterPrice || POSTER_PRICE) + (x.cards ? CARDS_PRICE : 0)
+    + (x.adm && p.admAddon ? p.admAddon : 0);
 }
 
 export function available(key) {
@@ -150,7 +156,7 @@ export async function recordCheckoutStart(meta, reference, amount) {
   const product = PRODUCTS[meta.item];
   const payload = {
     form_name: "raindance-checkout-started", id: reference, created_at: new Date().toISOString(),
-    data: { src: meta.src, product: product ? product.name : meta.item, qty: meta.qty, amount, name: meta.name,
+    data: { src: meta.src, product: (product ? product.name : meta.item) + (meta.adm ? " + A Decent Man (signed paperback)" : ""), qty: meta.qty, amount, name: meta.name,
       email: meta.email, phone: meta.phone, city: meta.city, state: meta.state },
   };
   const jobs = [forwardToSheet(payload)];
@@ -225,6 +231,7 @@ function orderLabel(product, x) {
   if (x.tees.length) parts.push(`${teeCount(x) === 1 ? "Rainmaker tee" : "Rainmaker tees"} (${teeSummary(x)})`);
   x.posters.forEach((id) => parts.push(`Poster: ${POSTERS[id]}`));
   if (x.cards) parts.push("Character cards and Sentinel front page");
+  if (x.adm) parts.push("A Decent Man (signed paperback)");
   return parts.join(" + ");
 }
 

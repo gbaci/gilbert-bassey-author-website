@@ -1569,6 +1569,33 @@ body.rd {
 .ck-lines .ck-total { margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--hair); font-size: 17px; font-weight: 600; color: var(--head); }
 .ck-change { align-self: flex-start; padding: 0; background: none; border: 0; font-family: var(--spectral); font-size: 14px; color: var(--link); text-decoration: underline; cursor: pointer; }
 .ck-next { width: 100%; }
+/* A Decent Man add-on in the signed-copy checkout (27 Dec 2026): sits just above the order summary and Pay */
+.ck-adm { margin-top: 18px; padding: 18px 16px 14px; border: 1px solid var(--paper-border); border-radius: 4px; background: var(--paper-field); overflow: hidden; }
+.ck-adm.is-on { border-color: var(--paper-accent); box-shadow: 0 0 0 1px var(--paper-accent); }
+.ck-adm-h { font-weight: 600; font-size: 20px; line-height: 1.3; color: var(--paper-head); }
+.ck-adm-row { margin-top: 14px; display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 14px; align-items: center; }
+.ck-adm-row img { width: 70px; height: auto; border-radius: 2px; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28); }
+.ck-adm-title { font-size: 17px; font-style: italic; font-weight: 600; color: var(--paper-head); }
+.ck-adm-log { margin-top: 2px; font-size: 14px; line-height: 1.35; color: var(--paper-body); }
+.ck-adm-stars { margin-top: 6px; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--paper-muted); }
+.ck-stars { position: relative; display: inline-block; font-size: 14px; letter-spacing: 1px; line-height: 1; color: rgba(36, 27, 18, 0.18); }
+.ck-stars span { position: absolute; inset: 0 auto 0 0; overflow: hidden; white-space: nowrap; color: #c98a1b; }
+.ck-adm-price { margin-top: 6px; display: flex; align-items: baseline; gap: 8px; }
+.ck-adm-price s { font-size: 15px; color: var(--paper-muted); }
+.ck-adm-price b { font-size: 20px; font-weight: 700; color: var(--paper-head); }
+.ck-adm-cards { margin: 14px -16px 0; padding: 0 16px 2px; display: flex; align-items: flex-start; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; scrollbar-width: none; }
+.ck-adm-cards::-webkit-scrollbar { display: none; }
+.ck-adm-cards figure { flex: 0 0 78%; scroll-snap-align: start; padding: 12px 14px; border-radius: 4px; background: #fff; border: 1px solid var(--paper-rule); }
+.ck-adm-cards blockquote { font-size: 14.5px; line-height: 1.45; color: var(--paper-text); }
+.ck-adm-cards figcaption { margin-top: 6px; font-size: 12.5px; color: var(--paper-muted); }
+.ck-adm-tick { margin-top: 14px; display: flex; gap: 12px; align-items: center; cursor: pointer; font-size: 16px; font-weight: 600; color: var(--paper-head); -webkit-tap-highlight-color: transparent; }
+.ck-adm-tick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ck-adm-box { flex-shrink: 0; width: 24px; height: 24px; border: 1.5px solid var(--paper-head); border-radius: 3px; background: #fff; display: flex; align-items: center; justify-content: center; }
+.ck-adm-box svg { visibility: hidden; }
+.ck-adm-tick input:checked + .ck-adm-box { background: var(--paper-accent); border-color: var(--paper-accent); }
+.ck-adm-tick input:checked + .ck-adm-box svg { visibility: visible; }
+.ck-adm-tick input:focus-visible + .ck-adm-box { outline: 2px solid var(--paper-accent); outline-offset: 2px; }
+
 .ck .a-card { margin-top: 0; }
 .ck-view { position: fixed; inset: 0; z-index: 50; padding: 16px; overflow-y: auto; background: rgba(8, 5, 3, 0.96); display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .ck-view-close { flex-shrink: 0; margin-top: auto; align-self: flex-end; width: 44px; height: 44px; background: transparent; border: 0; font-size: 26px; line-height: 1; color: var(--head); }

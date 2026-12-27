@@ -25,8 +25,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/raindance/release.css?v=20261225a">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/raindance/release.css?v=20261227a">
     <script src="/raindance/release.js?v=20261225a"></script>
 
     <!-- Meta Pixel Code -->
@@ -219,6 +219,28 @@
                             </div>
                         </div>
                     </div>
+                    <!-- A Decent Man add-on (signed copies from the ads only). Reviews are word for word from Goodreads; rating checked 27 Dec 2026. -->
+                    <div class="ck-adm" id="ck-adm" hidden>
+                        <p class="ck-adm-h">Thank you for ordering early. Here's 37% off my first novel.</p>
+                        <div class="ck-adm-row">
+                            <img src="/raindance/assets/web/adm-cover.jpg" alt="A Decent Man cover" width="240" height="384" loading="lazy">
+                            <div>
+                                <p class="ck-adm-title">A Decent Man</p>
+                                <p class="ck-adm-log">His wife wants him dead. Discovering why might kill him faster.</p>
+                                <p class="ck-adm-stars"><span class="ck-stars" aria-hidden="true">★★★★★<span style="width:86.2%">★★★★★</span></span>4.3 on Goodreads</p>
+                                <p class="ck-adm-price"><s>₦12,000</s> <b>₦7,500</b></p>
+                            </div>
+                        </div>
+                        <div class="ck-adm-cards" aria-label="What readers say about A Decent Man">
+                            <figure><blockquote>“Pulled me in, held me tight and left me in tears.”</blockquote><figcaption>Onyinyechi Ezea</figcaption></figure>
+                            <figure><blockquote>“THIS BOOK WRECKED ME! Oh my goodness, the twists!”</blockquote><figcaption>Praise Abraham</figcaption></figure>
+                            <figure><blockquote>“I told myself I wouldn't cry while reading, but I did.”</blockquote><figcaption>BooktrovertMma</figcaption></figure>
+                            <figure><blockquote>“A character who is difficult to like, yet impossible to abandon.”</blockquote><figcaption>Pasomi</figcaption></figure>
+                            <figure><blockquote>“I never expected a story like this to have me crying the way it did.”</blockquote><figcaption>Precious Pages</figcaption></figure>
+                            <figure><blockquote>“Reading this book, it didn't feel fictional, it felt so real.”</blockquote><figcaption>Natasha Blessing Alex</figcaption></figure>
+                        </div>
+                        <label class="ck-adm-tick"><input type="checkbox" id="ck-adm-on"><span class="ck-adm-box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.2"><path d="M2.5 7.5l3 3 6-7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Yes, add a signed copy</span></label>
+                    </div>
                     <button class="btn f-submit" type="submit" id="c-pay">PAY</button>
                     <p class="f-status" id="c-status" role="alert"></p>
                     <p class="f-note">Payment is handled securely by Paystack. By paying you agree to the <a href="/raindance/terms">terms and refunds</a>.</p>
@@ -269,7 +291,7 @@
     offer: { name: "Signed paperback", label: "Signed paperback", price: 6500, was: 10000, img: A + "p-paperback.webp", physical: true, qty: true, extras: true, lead: "Signed, with a gift from the story's world. ₦6,500 instead of ₦10,000.", until: "2026-12-25T00:00:00+01:00", ended: ["This offer has ended", "The ₦6,500 price ended on Thursday 24 December at 11:59 pm. You can still get a signed copy on the <a href=\"/raindance#editions\">book page</a>."] },
     // The signed-paperback Meta ads (25 Dec 2026), linked from /raindance/order. No extras, everything on one screen.
     // From 26 Dec 2026: ₦13,500 per copy with delivery included anywhere in Nigeria (keep in step with raindance-shop.mjs).
-    signed: { name: "Signed paperback", label: "Signed paperback", price: 13500, img: A + "p-paperback.webp", physical: true, qty: true, oneStep: true, freeDelivery: true, lead: "Signed by me, delivered anywhere in Nigeria, with a free gift from the story's world.", ended: ["Signed copies have ended", "Copies ordered after 31 December aren't signed. You can still get the book on the <a href=\"/raindance#editions\">book page</a>."] }
+    signed: { name: "Signed paperback", label: "Ali: Raindance (signed paperback)", price: 13500, img: A + "p-paperback.webp", physical: true, qty: true, oneStep: true, freeDelivery: true, lead: "Signed by me, delivered anywhere in Nigeria, with a free gift from the story's world.", admAddon: 7500, ended: ["Signed copies have ended", "Copies ordered after 31 December aren't signed. You can still get the book on the <a href=\"/raindance#editions\">book page</a>."] }
   };
   var EDITIONS = ["ebook", "paperback", "hardcover"];
   // Delivery, one fee per order. Keep in step with netlify/lib/raindance-shop.mjs, which is what Paystack charges.
@@ -298,7 +320,7 @@
     $("ck-none").hidden = false; return; }
 
   var isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  var state = { key: key, qty: 1, tees: {}, posters: [], cards: false, bundleTee: "", open: {}, view: null };
+  var state = { key: key, qty: 1, tees: {}, posters: [], cards: false, adm: false, bundleTee: "", open: {}, view: null };
   var form = $("c-form");
 
   function current() { return ITEMS[state.key]; }
@@ -314,8 +336,10 @@
   function needsDelivery() { return !!current().physical || hasExtras(); }
   function stateNow() { return $("c-state").value; }
   function delivery() { return current().freeDelivery && !hasExtras() ? 0 : needsDelivery() && stateNow() ? (stateNow() === "Lagos" ? DELIVERY_LAGOS : DELIVERY_OTHER) : 0; }
+  function admOn() { return state.adm && !!current().admAddon; }
   function total() {
-    return delivery() + current().price * state.qty + teeCount() * teeP() + state.posters.length * posterP() + (state.cards ? CARDS : 0);
+    return delivery() + current().price * state.qty + teeCount() * teeP() + state.posters.length * posterP() + (state.cards ? CARDS : 0)
+      + (admOn() ? current().admAddon : 0);
   }
 
   function linesHtml() {
@@ -328,6 +352,7 @@
     var n = state.posters.length;
     if (n) rows.push([n === 1 ? "1 poster" : n + " posters", naira(n * posterP())]);
     if (state.cards) rows.push(["All 8 character cards and front page", naira(CARDS)]);
+    if (admOn()) rows.push(["A Decent Man (signed paperback)", naira(current().admAddon)]);
     if (needsDelivery() && current().freeDelivery && !hasExtras()) rows.push(["Delivery", "Included"]);
     else if (needsDelivery()) rows.push(["Delivery", stateNow() ? naira(delivery()) + (stateNow() === "Lagos" ? " (Lagos)" : " (outside Lagos)") : "₦3,500 Lagos · ₦5,500 elsewhere"]);
     return rows.map(function (r) { return "<div><span>" + esc(r[0]) + "</span><span>" + esc(r[1]) + "</span></div>"; }).join("") +
@@ -390,6 +415,9 @@
     $("ck-lead").textContent = c.lead || "";
     $("c-delivery-hint").textContent = c.freeDelivery ? "Delivery is included in the price, anywhere in Nigeria." : "Delivery is ₦3,500 in Lagos and ₦5,500 anywhere else in Nigeria, paid with your order.";
     $("ck-draw").hidden = !c.draw;
+    $("ck-adm").hidden = !c.admAddon;
+    $("ck-adm").classList.toggle("is-on", admOn());
+    $("ck-adm-on").checked = admOn();
 
     var isEdition = EDITIONS.indexOf(state.key) >= 0;
     $("ck-eds").hidden = !isEdition;
@@ -510,6 +538,11 @@
     });
   });
   $("ck-cards").addEventListener("click", function () { state.cards = !state.cards; render(); });
+  $("ck-adm-on").addEventListener("change", function () {
+    state.adm = this.checked;
+    render();
+    step(state.adm ? "AdmAddonOn" : "AdmAddonOff", { value: total(), currency: "NGN" });
+  });
   $("ck-minus").addEventListener("click", function () { state.qty = Math.max(1, state.qty - 1); render(); });
   $("ck-plus").addEventListener("click", function () { state.qty = Math.min(10, state.qty + 1); render(); });
 
@@ -569,9 +602,9 @@
     var status = $("c-status"), pay = $("c-pay");
     status.textContent = "";
     if (!form.reportValidity()) return;
-    step("AddPaymentInfo", { value: total(), currency: "NGN", qty: state.qty, state: stateNow() });
+    step("AddPaymentInfo", { value: total(), currency: "NGN", qty: state.qty, state: stateNow(), adm: admOn() ? 1 : 0 });
     if (isLocal) { status.textContent = "This is the preview on your computer, so no payment starts here. Your order would be " + naira(total()) + "."; return; }
-    var data = { item: state.key, src: (new URLSearchParams(location.search).get("src") || "").slice(0, 40), qty: state.qty, tees: SIZES.filter(function (s) { return state.tees[s]; }).map(function (s) { return s + ":" + state.tees[s]; }).join(","), posters: state.posters, cards: state.cards, tee_size: state.bundleTee };
+    var data = { item: state.key, src: (new URLSearchParams(location.search).get("src") || "").slice(0, 40), qty: state.qty, tees: SIZES.filter(function (s) { return state.tees[s]; }).map(function (s) { return s + ":" + state.tees[s]; }).join(","), posters: state.posters, cards: state.cards, adm: admOn() ? "1" : "", tee_size: state.bundleTee };
     Array.prototype.forEach.call(form.elements, function (f) { if (f.name && !f.disabled && (f.type !== "radio" || f.checked)) data[f.name] = f.value; });
     pay.disabled = true;
     var label = pay.textContent;

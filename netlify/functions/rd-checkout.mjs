@@ -47,6 +47,7 @@ export const handler = async (event) => {
     tees: extras.tees.map(([size, n]) => `${size}:${n}`).join(","),
     posters: extras.posters.join(","),
     cards: extras.cards ? "1" : "",
+    adm: extras.adm ? "1" : "",  // A Decent Man add-on, signed products only
     delivery: "",  // filled in below once the state is checked
     src: clean(f.src, 40).replace(/[^\w.-]/g, ""),  // which ad brought the order, e.g. ig, fb, wa
   };
