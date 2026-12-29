@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/raindance/release.css?v=20261227a">
-    <script src="/raindance/release.js?v=20261225a"></script>
+    <script src="/raindance/release.js?v=20261229a"></script>
 
     <!-- Meta Pixel Code -->
     <script>
@@ -616,7 +616,7 @@
     if (!form.reportValidity()) return;
     step("AddPaymentInfo", { value: total(), currency: "NGN", qty: state.qty, state: stateNow(), adm: admOn() ? 1 : 0 });
     if (isLocal) { status.textContent = "This is the preview on your computer, so no payment starts here. Your order would be " + naira(total()) + "."; return; }
-    var data = { item: state.key, src: (new URLSearchParams(location.search).get("src") || "").slice(0, 40), qty: state.qty, tees: SIZES.filter(function (s) { return state.tees[s]; }).map(function (s) { return s + ":" + state.tees[s]; }).join(","), posters: state.posters, cards: state.cards, adm: admOn() ? "1" : "", tee_size: state.bundleTee };
+    var data = { item: state.key, src: ((window.RD && RD.src) || new URLSearchParams(location.search).get("src") || "").slice(0, 40), qty: state.qty, tees: SIZES.filter(function (s) { return state.tees[s]; }).map(function (s) { return s + ":" + state.tees[s]; }).join(","), posters: state.posters, cards: state.cards, adm: admOn() ? "1" : "", tee_size: state.bundleTee };
     Array.prototype.forEach.call(form.elements, function (f) { if (f.name && !f.disabled && (f.type !== "radio" || f.checked)) data[f.name] = f.value; });
     pay.disabled = true;
     var label = pay.textContent;
@@ -648,7 +648,7 @@
   $("c-state").addEventListener("change", render);
 
   // Funnel steps (25 Dec 2026), each with the ad's src tag, for Meta, TikTok, and Google Analytics.
-  var SRC = (new URLSearchParams(location.search).get("src") || "direct").replace(/[^\w.-]/g, "").slice(0, 40);
+  var SRC = ((window.RD && RD.src) || new URLSearchParams(location.search).get("src") || "direct").replace(/[^\w.-]/g, "").slice(0, 40);
   function step(name, extra) { if (window.RD) RD.track(name, Object.assign({ content_name: key, src: SRC }, it.adm ? { content_id: "a-decent-man" } : {}, extra)); }
   var formStarted = false;
   form.addEventListener("input", function () { if (!formStarted) { formStarted = true; step("CheckoutFormStart"); } });

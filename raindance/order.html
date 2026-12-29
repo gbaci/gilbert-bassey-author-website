@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
-    <script src="/raindance/release.js?v=20261225a"></script>
+    <script src="/raindance/release.js?v=20261229a"></script>
 
     <!-- Meta Pixel Code -->
     <script>
@@ -232,8 +232,8 @@ button.btn[disabled]{opacity:.6}
 <script>
 (function () {
   // Each ad links here with a tag, e.g. ?src=s1_ig, so the order records which ad and platform brought it.
-  var src = (location.search.match(/[?&]src=([^&]*)/) || [])[1];
-  src = src ? decodeURIComponent(src).replace(/[^\w.-]/g, "").slice(0, 40) : "";
+  // If the link has no tag, release.js falls back to a tag saved on an earlier visit, or the site that sent them.
+  var src = (window.RD && RD.src) || "";
   var track = function (name, extra) { if (window.RD) RD.track(name, Object.assign({ content_name: "signed", src: src || "direct" }, extra)); };
   document.querySelectorAll('a[href^="/raindance/checkout"]').forEach(function (a, i) {
     if (src) a.href += "&src=" + encodeURIComponent(src);
