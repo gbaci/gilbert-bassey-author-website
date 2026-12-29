@@ -45,7 +45,7 @@ export const PRODUCTS = {
   offer: { name: "Ali: Raindance (Signed Paperback, General List ₦6,500 Offer)", price: 6500, physical: true, extras: true, maxQty: 10,
     group: ML_BUYERS, until: "2026-12-25T00:00:00+01:00" },
   // Hidden: the signed-paperback Meta ads (25 Dec 2026), via /raindance/order. No extras, one-screen checkout.
-  // The ads say signed copies end 31 December, but the checkout stays open after that (Gilbert, 25 Dec 2026).
+  // Signed copies continue after launch (Gilbert, 29 Dec 2026); the checkout has no end date.
   // To close it, add until: "<date>" here AND in checkout.html.
   // From 26 Dec 2026: ₦13,500 per copy, delivery included anywhere in Nigeria (was ₦10,000 + delivery).
   // `oldPrice` lets an order started at the old price, and paid after the change, still be recorded.

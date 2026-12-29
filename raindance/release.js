@@ -11,7 +11,6 @@
   const POINTS_CLOSE = "31 January 2027";
 
   const LAUNCH = Date.parse("2027-01-01T00:00:00+01:00");
-  const SIGNED_CLOSE = Date.parse("2026-12-31T23:59:00+01:00");
 
   let forced = "";
   try { forced = new URLSearchParams(location.search).get("phase") || ""; } catch (e) {}
@@ -19,8 +18,9 @@
 
   const now = Date.now();
   const after = forced ? forced === "after" : now >= LAUNCH;
-  // Signed preorders end at 11:59 pm WAT on 31 December. A forced "before" keeps them on.
-  const signed = !after && (forced === "before" || now < SIGNED_CLOSE);
+  // Print copies stay signed after launch (Gilbert, 29 Dec 2026). To end signing one day,
+  // set this to false and every .signed-only line hides.
+  const signed = true;
 
   const root = document.documentElement;
   root.classList.add(after ? "is-after" : "is-before");
