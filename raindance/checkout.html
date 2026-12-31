@@ -221,7 +221,7 @@
                     </div>
                     <!-- A Decent Man add-on (signed copies from the ads only). Reviews are word for word from Goodreads; rating checked 27 Dec 2026. -->
                     <div class="ck-adm" id="ck-adm" hidden>
-                        <p class="ck-adm-h">Thank you for ordering early. Here's 37% off my first novel.</p>
+                        <p class="ck-adm-h">Add my first novel, signed, for 37% off.</p>
                         <div class="ck-adm-row">
                             <img src="/raindance/assets/web/adm-cover.jpg" alt="A Decent Man cover" width="240" height="384" loading="lazy">
                             <div>
@@ -243,7 +243,7 @@
                     </div>
                     <button class="btn f-submit" type="submit" id="c-pay">PAY</button>
                     <p class="f-status" id="c-status" role="alert"></p>
-                    <p class="f-note">Payment is handled securely by Paystack. By paying you agree to the <a href="/raindance/terms">terms and refunds</a>.</p>
+                    <p class="f-note">Pay by card, bank transfer, or USSD. Payment is handled securely by Paystack. By paying you agree to the <a href="/raindance/terms">terms and refunds</a>.</p>
                 </form>
             </div>
         </div>
@@ -291,7 +291,7 @@
     offer: { name: "Signed paperback", label: "Signed paperback", price: 6500, was: 10000, img: A + "p-paperback.webp", physical: true, qty: true, extras: true, lead: "Signed, with a gift from the story's world. ₦6,500 instead of ₦10,000.", until: "2026-12-25T00:00:00+01:00", ended: ["This offer has ended", "The ₦6,500 price ended on Thursday 24 December at 11:59 pm. You can still get a signed copy on the <a href=\"/raindance#editions\">book page</a>."] },
     // The signed-paperback Meta ads (25 Dec 2026), linked from /raindance/order. No extras, everything on one screen.
     // From 26 Dec 2026: ₦13,500 per copy with delivery included anywhere in Nigeria (keep in step with raindance-shop.mjs).
-    signed: { name: "Signed paperback", label: "Ali: Raindance (signed paperback)", price: 13500, img: A + "p-paperback.webp", physical: true, qty: true, oneStep: true, freeDelivery: true, lead: "Signed by me, delivered anywhere in Nigeria, with a free gift from the story's world.", admAddon: 7500, ended: ["Signed copies have ended", "Copies ordered after 31 December aren't signed. You can still get the book on the <a href=\"/raindance#editions\">book page</a>."] },
+    signed: { name: "Signed paperback", label: "Ali: Raindance (signed paperback)", price: 13500, img: A + "p-paperback.webp", physical: true, qty: true, oneStep: true, freeDelivery: true, lead: "Signed by me, delivered anywhere in Nigeria, with a free gift from the story's world. Pay by card, bank transfer, or USSD.", admAddon: 7500, ended: ["Signed copies have ended", "Copies ordered after 31 December aren't signed. You can still get the book on the <a href=\"/raindance#editions\">book page</a>."] },
     // A Decent Man, from /a-decent-man (27 Dec 2026). `adm` swaps this page's Raindance header and links for that book's.
     adm: { name: "Signed paperback", label: "A Decent Man (signed paperback)", price: 13500, img: A + "adm-cover.jpg", physical: true, qty: true, oneStep: true, freeDelivery: true, adm: true, lead: "Signed by me and delivered anywhere in Nigeria." },
     adm_ebook: { name: "Ebook", label: "A Decent Man (ebook)", price: 5000, img: A + "adm-cover.jpg", noPhone: true, oneStep: true, adm: true, lead: "Read it on your phone, tablet, or Kindle. Download it as soon as you pay." }
