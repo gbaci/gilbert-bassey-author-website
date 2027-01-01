@@ -37,9 +37,9 @@ export const PRODUCTS = {
   hardcover: { name: "Ali: Raindance (Hardcover)", price: 25000, physical: true, extras: true, maxQty: 10, group: ML_BUYERS },
   bundle: { name: "The ATOGAM Collector’s Box", price: 50000, physical: true, maxQty: 1, group: ML_BUYERS },
   patron: { name: "Founding Patron (A Tale of Gods and Men)", price: 250000, physical: false, maxQty: 1, group: ML_PATRONS },
-  // Hidden: only linked from the launch-team welcome email. Reopened 1 Jan 2027 with no end date yet; to close it, add until: "<date>" here AND in checkout.html.
+  // Hidden: only linked from the launch-team welcome email. Reopened 1 Jan 2027; closes for good Fri 8 Jan, 11:59 pm Lagos. The date is here AND in checkout.html.
   launch: { name: "Ali: Raindance (Signed Paperback, Launch Team, add 1 collectible per copy)", price: 6500, physical: true, extras: true, teePrice: 20000, posterPrice: 3000, maxQty: 10,
-    group: ML_BUYERS },
+    group: ML_BUYERS, until: "2027-01-09T00:00:00+01:00" },
   // Hidden: general-list ₦6,500 price test, only linked from that email (22 Dec 2026).
   // Ends as the email says: Thursday 24 December, 11:59 pm Lagos time. To extend, move `until` here AND in checkout.html.
   offer: { name: "Ali: Raindance (Signed Paperback, General List ₦6,500 Offer)", price: 6500, physical: true, extras: true, maxQty: 10,
