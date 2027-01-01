@@ -16,6 +16,7 @@ const ROUTES = {
   "raindance-beta-address": "DELIVERIES_HOOK_URL", // beta copies → "Raindance Deliveries" / Beta readers
   "raindance-patron": "DELIVERIES_HOOK_URL",       // founding patrons → "Raindance Deliveries" / Founding patrons
   "raindance-signed-copy": "DELIVERIES_HOOK_URL",  // Meta ad: 50 free signed copies → "Raindance Deliveries" / Ad signed copies
+  "raindance-sample": "DELIVERIES_HOOK_URL",       // two free sample chapters → "Raindance Deliveries" / Free chapters
 };
 
 // Forms whose sign-ups also join a MailerLite group (so launch and sales emails can reach them).
